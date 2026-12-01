@@ -1,134 +1,89 @@
-# CryptoBox — TP1
+# CryptoBox — TP1 et TP2
 
-Application web locale pour expérimenter trois chiffrements classiques :
+CryptoBox est un laboratoire local de cryptographie classique. Le TP1 regroupe César, la substitution et la transposition. Le TP2 ajoute Vigenère, la recherche d’une clé de longueur connue et le bonus où seul le chiffré est fourni. Python effectue les calculs. Le navigateur affiche le disque de César, les grilles et les résultats.
 
-- César ;
-- substitution alphabétique ;
-- transposition par colonnes.
+## Lancer la plateforme sous Windows
 
-## Technologies
+1. Placer tous les fichiers dans le même dossier `CryptoBox`.
+2. Dans le dossier qui contient `app.py`, ouvrir un terminal et lancer la commande suivante.
 
-- Python 3 pour les algorithmes et le serveur local.
-- HTML et CSS pour l'interface.
-- JavaScript pour les interactions et les requêtes vers Python.
+   ```powershell
+   py app.py
+   ```
 
-Aucune bibliothèque de cryptographie.
-Aucun paquet externe à installer.
+3. Ouvrir [CryptoBox sur cet ordinateur](http://127.0.0.1:8000). Garder le terminal ouvert pendant le TP.
+4. Arrêter le serveur avec `Ctrl+C`.
 
-## Lancement sous Windows
+Python 3 suffit. Si votre installation utilise la commande `python`, exécuter `python app.py`. Sous macOS ou Linux, utiliser `python3 app.py`. Les deux ateliers fonctionnent hors ligne. Les pages sont servies par Python, qui assemble le formulaire partagé et reçoit les demandes de calcul.
 
-Dans le dossier du projet :
+## Saisir un message
 
-```powershell
-py app.py
-```
+Les lettres passent en majuscules sans accents avant le calcul. Ainsi, `é` devient `E` et `ç` devient `C`. Les ligatures françaises `œ` et `æ` deviennent `OE` et `AE`. Les espaces simples ou multiples, les retours à la ligne, les chiffres et la ponctuation sont recopiés. Les espaces de début et de fin sont également conservés lors de la copie du résultat. Les mots-clés peuvent être saisis en minuscules ou avec des accents. Après normalisation, ils doivent contenir exclusivement des lettres de A à Z.
 
-Ouvrir ensuite :
+Le bouton **Exemple** charge des données d’entraînement pour l’opération sélectionnée. **Réutiliser le texte** remet le résultat dans la zone de saisie. Pour faire un aller-retour, chiffrer le message, cliquer sur ce bouton, sélectionner **Déchiffrer** et relancer avec la même clé.
 
-```text
-http://127.0.0.1:8000
-```
+## TP1
 
-Pour arrêter le serveur : `Ctrl+C` dans le terminal.
+| Atelier | Fonctionnement | Exemple |
+|---|---|---|
+| César | Chaque lettre se décale du même entier, modulo 26. | `BONJOUR` avec `3` donne `ERQMRXU`. |
+| Force brute de César | Les 25 décalages de 1 à 25 sont testés. Le lexique et les fréquences du français classent les textes. Un fragment connu facultatif est prioritaire. | `ERQMRXU` donne la proposition `BONJOUR`, clé `3`. |
+| Substitution | La clé contient une permutation des 26 lettres. La première remplace A, la deuxième B, et ainsi de suite. | `ATTAQUE` avec `QWERTYUIOPASDFGHJKLZXCVBNM` donne `QZZQJXT`. |
+| Transposition | Les lettres remplissent la grille en lignes. Les colonnes sont lues dans l’ordre alphabétique du mot-clé. Les ex æquo se lisent de gauche à droite. | `RENDEZ VOUS A MIDI` avec `PORTE` donne `ESIEVM RZAN O IDUD`. |
 
-Si `py` n'est pas disponible mais que `python` lance Python 3 :
+En transposition, seuls les caractères A à Z entrent dans la grille. Les séparateurs reprennent leur place dans le texte de sortie et les X supplémentaires apparaissent à la fin. Le déchiffrement garde ces X car le vrai message peut lui-même finir par X. En César, la clé 0 reste disponible pour les opérations manuelles.
 
-```powershell
-python app.py
-```
+## TP2 · Partie A et challenge 1
 
-L'interface doit être ouverte depuis le serveur, pas par un double-clic
-sur index.html et pas avec Live Server.
+On numérote les lettres de 0 à 25. Pour une lettre M et la lettre K correspondante du mot-clé, le chiffré vaut `(M + K) mod 26`. L’opération inverse est `(C − K) mod 26`. L’indice de clé avance uniquement sur les lettres. Un espace ou le chiffre 9 est recopié et la lettre suivante utilise le décalage encore en attente.
 
-## Tests
+| Message du cours | Clé | Chiffré attendu |
+|---|---|---|
+| `ATTAQUE A L AUBE` | `CLE` | `CEXCBYG L P CFFG` |
+| `Rendez-vous à 14h, porte B` | `LUNE` | `CYAHPT-ISFM N 14L, AIEXP V` |
+| `WACH NE9RAW` | `TP` | `PPVW GT9KPP` |
+| `La clé est cachée.` | `SECRET` | `DE ECI XKX ERGAWI.` |
+| `Bonjour, ça va ?` | `TP` | `UDGYHJK, RT KT ?` |
+
+Pour le challenge 1, ouvrir **Chiffre de Vigenère → Déchiffrer**, coller le chiffré du binôme et saisir la clé fournie. Lire le flag dans le texte déchiffré. Lorsqu’il contient `BSD{…}`, le bouton **Copier le flag** recopie le premier flag complet trouvé, accolades comprises.
+
+## TP2 · Partie B et challenge 2
+
+1. Ouvrir **Retrouver la clé**. Saisir le texte chiffré et la longueur L donnée dans le sujet.
+2. Pour analyser les fréquences, le programme garde uniquement les lettres. Pour L = 3, les positions 1, 4, 7… forment la première colonne. Les positions 2, 5, 8… forment la deuxième.
+3. Dans la **méthode du cours**, chaque colonne est traitée comme un César. On suppose que sa lettre la plus fréquente est le E chiffré. Si G domine, le décalage est `(6 − 4) mod 26 = 2`. La lettre de clé est donc C. En cas d’égalité de fréquence, la première lettre par ordre alphabétique est retenue.
+4. Les lettres obtenues, remises dans l’ordre des colonnes, forment la clé proposée. Ouvrir **Voir le calcul par colonne** pour suivre la reconstruction, puis **Vérifier le texte déchiffré** pour juger si le résultat est lisible.
+5. Si le E domine rarement dans certaines colonnes, essayer **Profil français**. Cette option compare les 26 décalages avec les fréquences de tout l’alphabet français. Elle peut donc donner une proposition différente.
+
+Pour le challenge 2, **la clé retrouvée est la réponse**. Le sélecteur **Format à copier** produit exactement la chaîne demandée. Par exemple, une clé d’entraînement `LUNE` se copie sous la forme `LUNE` ou `BSD{LUNE}`, selon la consigne.
+
+## Bonus · La clé seule
+
+Ouvrir **Bonus**, coller le chiffré et cliquer sur **Estimer la clé**. Pour chaque longueur candidate de 2 à 10 qui laisse au moins deux lettres par colonne, le programme estime la meilleure lettre par colonne avec le profil français. Il additionne les scores et applique une pénalité par lettre de clé pour limiter les solutions artificiellement longues. Si le motif se répète exactement, sa période minimale est retenue. Par exemple, `CLECLE` se réduit à `CLE`.
+
+Le résultat copiable contient uniquement la clé proposée au format choisi. Aucune longueur n’est à saisir ni à remettre. Les fréquences donnent une estimation, surtout lorsque le texte est court ou contient principalement des noms propres. Les textes fournis par le bouton **Exemple** servent à s’entraîner. Les flags à remettre proviennent des sujets propres au binôme.
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `app.py` | Serveur local, routes des pages et API de calcul |
+| `crypto.py` | Normalisation, chiffrements du TP1, Vigenère et analyse du TP2 |
+| `index.html` | Page du TP1 |
+| `tp2.html` | Page du TP2 |
+| `atelier.html` | Formulaire, résultats et tableau des colonnes communs aux deux pages |
+| `style.css` | Mise en page adaptative, couleurs et transitions |
+| `atelier.js` | Navigation, opérations, exemples, affichage et copie des résultats |
+| `instrument.js` | Disque et grilles animés, avec prise en compte de la préférence de mouvement réduit |
+| `test_crypto.py` | Tests du TP1, vecteurs du cours, espaces et recherche de clés |
+| `.gitignore` | Exclusions du dépôt |
+
+## Vérifier le projet
+
+Depuis le dossier du projet, exécuter les tests.
 
 ```powershell
 py -m unittest -v
 ```
 
-## Organisation
-
-| Fichier | Rôle |
-|---|---|
-| crypto.py | Algorithmes et validation des entrées |
-| app.py | Serveur local et API de calcul |
-| index.html | Interface HTML, CSS et JavaScript |
-| test_crypto.py | Tests automatiques |
-| .gitignore | Fichiers exclus du dépôt |
-
-## Fonctionnalités
-
-### César
-
-- Chiffrement et déchiffrement.
-- Clé entière ramenée modulo 26.
-- Force brute testant les 25 clés de 1 à 25.
-- Affichage d'une seule proposition avec sa clé.
-- Fragment connu facultatif pour aider la sélection.
-
-La sélection automatique utilise un petit lexique et les fréquences
-des lettres françaises. Elle n'est pas infaillible.
-
-Elle peut échouer pour un mot court, un nom propre, un message
-non français ou une suite de lettres aléatoires.
-
-La clé 0 est utilisable en chiffrement et en déchiffrement manuel,
-mais elle n'est pas incluse dans les 25 essais demandés par le TP.
-
-### Substitution
-
-La clé doit être une permutation des 26 lettres A à Z.
-
-La première lettre de la clé remplace A, la deuxième remplace B, etc.
-
-### Transposition
-
-- Écriture du message en lignes sous le mot-clé.
-- Complément de la dernière ligne par des X.
-- Lecture des colonnes dans l'ordre alphabétique du mot-clé.
-- En cas de lettres identiques dans le mot-clé :
-  priorité à la colonne la plus à gauche.
-
-Le déchiffrement conserve les X finaux, car ils peuvent appartenir
-au véritable message.
-
-## Exemples du TP
-
-| Algorithme | Message | Clé | Résultat |
-|---|---|---|---|
-| César | BONJOUR | 3 | ERQMRXU |
-| Substitution | ATTAQUE | QWERTYUIOPASDFGHJKLZXCVBNM | QZZQJXT |
-| Transposition | RENDEZVOUSAMIDI | PORTE | ESIEVMRZANOIDUD |
-
-## Conventions
-
-- Messages non vides.
-- Lettres A à Z uniquement.
-- Sans espaces, accents, chiffres ou ponctuation.
-- Aucune suppression silencieuse des caractères invalides.
-
-L'interface limite les messages à 10 000 lettres.
-
-## Utilisation pour un message à plusieurs couches
-
-Retirer les couches dans l'ordre inverse du chiffrement.
-
-Le bouton « Utiliser ce résultat comme message » permet de préparer
-l'étape suivante. Choisir ensuite l'algorithme et l'opération adaptés.
-
-Ne pas supprimer automatiquement les X entre les couches.
-
-## Limites et sécurité
-
-Serveur lié à 127.0.0.1 pour une utilisation locale pédagogique.
-Ce serveur n'est pas destiné à une mise en production sur Internet.
-
-Les chiffrements étudiés ne doivent pas être utilisés pour protéger
-des données sensibles.
-
-## Travail en binôme
-
-Chaque membre utilise son identité Git et effectue ses propres commits.
-
-Les contributions doivent correspondre à de véritables modifications,
-tests ou améliorations comprises par leur auteur.
+Les tests couvrent les exemples des deux séances, les deux sens de Vigenère, les positions des séparateurs, les X finaux, les clés invalides, la méthode du E, le profil français et le bonus. Le serveur écoute uniquement sur la boucle locale. Les algorithmes classiques de ces ateliers sont destinés au travail pédagogique.
