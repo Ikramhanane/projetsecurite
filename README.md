@@ -87,12 +87,24 @@ Pour le challenge 1, ouvrir **Chiffre de Vigenère → Déchiffrer**, coller le 
 5. Si le E domine rarement dans certaines colonnes, essayer **Profil français**. Cette option compare les 26 décalages avec les fréquences de tout l’alphabet français. Elle peut donc donner une proposition différente.
 
 Pour le challenge 2, **la clé retrouvée est la réponse**. Le sélecteur **Format à copier** produit exactement la chaîne demandée. Par exemple, une clé d’entraînement `LUNE` se copie sous la forme `LUNE` ou `BSD{LUNE}`, selon la consigne.
+Vigenère (chiffrer)
+<img width="951" height="438" alt="image" src="https://github.com/user-attachments/assets/84720ad8-e207-4e3a-b014-02ad51b9ae44" />
+Vigenère (dechiffrer)
+<img width="952" height="442" alt="image" src="https://github.com/user-attachments/assets/7c5fe52e-2bf7-4c3b-af17-4d542f9391de" />
+Retrouver la clé
+<img width="935" height="440" alt="image" src="https://github.com/user-attachments/assets/f24b6f16-85c7-4e0a-8348-462b4d2767c7" />
+
+
+
+
 
 ## Bonus · La clé seule
 
 Ouvrir **Bonus**, coller le chiffré et cliquer sur **Estimer la clé**. Pour chaque longueur candidate de 2 à 10 qui laisse au moins deux lettres par colonne, le programme estime la meilleure lettre par colonne avec le profil français. Il additionne les scores et applique une pénalité par lettre de clé pour limiter les solutions artificiellement longues. Si le motif se répète exactement, sa période minimale est retenue. Par exemple, `CLECLE` se réduit à `CLE`.
 
 Le résultat copiable contient uniquement la clé proposée au format choisi. Aucune longueur n’est à saisir ni à remettre. Les fréquences donnent une estimation, surtout lorsque le texte est court ou contient principalement des noms propres. Les textes fournis par le bouton **Exemple** servent à s’entraîner. Les flags à remettre proviennent des sujets propres au binôme.
+<img width="948" height="445" alt="image" src="https://github.com/user-attachments/assets/21684b38-d133-420a-b301-23cd1097a7b2" />
+
 
 ## Fichiers
 
