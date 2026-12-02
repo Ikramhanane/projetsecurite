@@ -10,9 +10,12 @@ CryptoBox est un laboratoire local de cryptographie classique. Le TP1 regroupe C
    ```powershell
    py app.py
    ```
+   # voici notre platforme:
+   <img width="946" height="439" alt="image" src="https://github.com/user-attachments/assets/0fa778e9-e613-49e7-9d1e-08c75a794915" />
 
-3. Ouvrir [CryptoBox sur cet ordinateur](http://127.0.0.1:8000). Garder le terminal ouvert pendant le TP.
-4. Arrêter le serveur avec `Ctrl+C`.
+
+4. Ouvrir [CryptoBox sur cet ordinateur](http://127.0.0.1:8000). Garder le terminal ouvert pendant le TP.
+5. Arrêter le serveur avec `Ctrl+C`.
 
 Python 3 suffit. Si votre installation utilise la commande `python`, exécuter `python app.py`. Sous macOS ou Linux, utiliser `python3 app.py`. Les deux ateliers fonctionnent hors ligne. Les pages sont servies par Python, qui assemble le formulaire partagé et reçoit les demandes de calcul.
 
