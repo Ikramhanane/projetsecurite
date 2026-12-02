@@ -35,6 +35,32 @@ Le bouton **Exemple** charge des données d’entraînement pour l’opération 
 | Transposition | Les lettres remplissent la grille en lignes. Les colonnes sont lues dans l’ordre alphabétique du mot-clé. Les ex æquo se lisent de gauche à droite. | `RENDEZ VOUS A MIDI` avec `PORTE` donne `ESIEVM RZAN O IDUD`. |
 
 En transposition, seuls les caractères A à Z entrent dans la grille. Les séparateurs reprennent leur place dans le texte de sortie et les X supplémentaires apparaissent à la fin. Le déchiffrement garde ces X car le vrai message peut lui-même finir par X. En César, la clé 0 reste disponible pour les opérations manuelles.
+#Voici les captures du TP1:
+Cesar (chiffrer)
+<img width="935" height="445" alt="image" src="https://github.com/user-attachments/assets/7e1ad4fa-b33f-41bb-bde4-e2243140811b" />
+Cesar (déchiffrer)
+<img width="950" height="444" alt="image" src="https://github.com/user-attachments/assets/18a2c35e-046c-45f7-8882-ab5ae7d1df3a" />
+Force brute
+<img width="952" height="445" alt="image" src="https://github.com/user-attachments/assets/c6221ca7-bbf5-45a6-88eb-a78ddc0511a6" />
+Substitution (chiffrer)
+<img width="949" height="443" alt="image" src="https://github.com/user-attachments/assets/a6d502d2-d773-4d1c-be6e-8892b1befbe5" />
+Substitution (déchiffrer)
+<img width="950" height="443" alt="image" src="https://github.com/user-attachments/assets/a9c750ce-83e4-417c-8715-6c8d6fbc249a" />
+Transposition (chiffrer)
+<img width="953" height="446" alt="image" src="https://github.com/user-attachments/assets/7d9a0ffc-0d7d-4126-8acd-cae5bb5f11af" />
+Transposition (dechiffrer)
+<img width="947" height="447" alt="image" src="https://github.com/user-attachments/assets/0c71674c-8221-4ecc-bb79-e852789e7a54" />
+
+
+
+
+
+
+
+
+
+
+
 
 
 
