@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salle de transmission · CryptoBox</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f4f4eb;color:#183b3a;font:16px/1.5 system-ui,sans-serif}
+header {background:#153b3b;color:white;padding:16px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav a {color:white;margin-right:12px}
+main {max-width:1080px;margin:auto;padding:24px 16px 50px}
+h1 {font:600 clamp(2.2rem,6vw,4rem)/1.1 Georgia,serif;margin:15px 0}
+h2 {font-size:1.25rem;margin:0 0 12px}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+section,details {padding:18px;border:1px solid #c6d3c8;border-radius:14px;background:#fffef7;min-width:0}
+summary,label {font-weight:650}
+summary {cursor:pointer}
+label {display:block;margin:10px 0 4px}
+input,select,textarea {width:100%;padding:8px;border:1px solid #8ca59c;border-radius:6px;background:white;color:inherit;font:inherit}
+textarea {min-height:75px;resize:vertical}
+button {background:#116258;color:white;border:0;border-radius:6px;padding:9px 12px;margin:8px 6px 0 0;cursor:pointer;font:inherit}
+button:disabled {opacity:.55}
+.nombres {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+article {border-left:4px solid #27766d;background:#ecf3ec;padding:10px;margin:12px 0}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+article p {white-space:pre-wrap;overflow-wrap:anywhere}
+[role=alert] {color:#983125}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>CryptoBox.</strong><nav aria-label="Ateliers">
+<a href="/tp1">TP1 · Classiques</a><a href="/tp2">TP2 · Vigenère</a>
+<a href="/tp3" aria-current="page">TP3 · Transmission</a></nav></header>
+<main>
+<h1>Salle de transmission</h1>
+<p>Jouez Alice et Bob sur le même écran. Observez le message sur le canal avant de l’ouvrir.</p>
+<div class="grid">
+<section>
+<h2>Écrire un message</h2>
+<label for="auteur">Qui écrit ?</label><select id="auteur"><option>Alice</option><option>Bob</option></select>
+<label for="algo">Chiffrement</label>
+<select id="algo"><option value="rsa">TP3 · RSA jouet</option><option value="cesar">TP1 · César</option>
+<option value="substitution">TP1 · Substitution</option><option value="transposition">TP1 · Transposition</option>
+<option value="vigenere">TP2 · Vigenère</option></select>
+<div id="partage" hidden><label for="cle">Clé partagée</label><input id="cle" maxlength="1000"></div>
+<label for="message" id="etiquette">Nombre à transmettre</label><textarea id="message" maxlength="10000">9</textarea>
+<small id="aide"></small><br><button id="envoyer" disabled>Chiffrer et envoyer</button>
+<output id="erreur" role="alert"></output>
+</section>
+<section><h2>Canal de transmission</h2><p id="vide">Les enveloppes apparaîtront ici.</p><div id="fil" aria-live="polite"></div></section>
+</div>
+<details open><summary>RSA · Fabriquer les clés</summary>
+<label for="personne">Propriétaire</label><select id="personne"><option>Bob</option><option>Alice</option></select>
+<div class="nombres"><div><label for="p">p</label><input id="p" type="number" value="5"></div>
+<div><label for="q">q</label><input id="q" type="number" value="11"></div>
+<div><label for="e">e</label><input id="e" type="number" value="3"></div></div>
+<button id="generer" disabled>Générer les clés</button><output id="paire" aria-live="polite"></output></details>
+<div class="grid"><section><h2>SHA-256 · Contrôler le texte reçu</h2>
+<label for="original">Texte envoyé</label><textarea id="original" maxlength="10000">Rendez-vous à 14h.</textarea>
+<label for="recu">Texte reçu</label><textarea id="recu" maxlength="10000">Rendez-vous à 15h.</textarea>
+<button id="comparer">Comparer les empreintes</button><output id="empreintes" aria-live="polite"></output></section>
+<section><h2>Bonus · Le mot de quatre lettres</h2><p>Retrouvez le mot du défi parmi les combinaisons de a à z.</p>
+<button id="voir">Voir l’empreinte</button><button id="resoudre">Résoudre le défi</button>
+<output id="defi" aria-live="polite"></output></section></div>
+</main>
+<script type="module">
+const id = nom => document.getElementById(nom);
+const cles = {};
+const exemples = {
+  cesar: ["3", "BONJOUR BOB !"],
+  substitution: ["QWERTYUIOPASDFGHJKLZXCVBNM", "BONJOUR BOB !"],
+  transposition: ["PORTE", "RENDEZ VOUS A MIDI"],
+  vigenere: ["CLE", "ATTAQUE A L’AUBE"]
+};
+const destinataire = () => id("auteur").value === "Alice" ? "Bob" : "Alice";
+
+async function calcul(donnees) {
+  const reponse = await fetch("/api/calcul", {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(donnees)
+  });
+  const resultat = await reponse.json();
+  if (!reponse.ok) throw new Error(resultat.erreur || "Calcul impossible.");
+  return resultat;
+}
+const tp3 = (operation, champs = {}) => calcul({algorithme:"tp3", operation, ...champs});
+
+function action(bouton, sortie, operation) {
+  bouton.addEventListener("click", async () => {
+    bouton.disabled = true;
+    sortie.textContent = "";
+    try { await operation(); }
+    catch (erreur) { sortie.textContent = erreur.message; }
+    finally { bouton.disabled = false; }
+  });
+}
+
+function aide() {
+  const rsa = id("algo").value === "rsa";
+  const nom = destinataire();
+  const k = cles[nom];
+  id("partage").hidden = rsa;
+  id("etiquette").textContent = rsa ? "Nombre à transmettre" : "Message";
+  id("aide").textContent = rsa && k
+    ? "Clé publique de " + nom + " : (" + k.n + ", " + k.e + "). Entre 0 et " + (k.n-1) + "."
+    : "Utilisez la même clé pour ouvrir l’enveloppe.";
+}
+
+function afficherCles() {
+  const k = cles[id("personne").value];
+  if (!k) return;
+  for (const champ of ["p","q","e"]) id(champ).value = k[champ];
+  id("paire").textContent = [
+    "n = " + k.p + " × " + k.q + " = " + k.n,
+    "φ = (" + k.p + " − 1) × (" + k.q + " − 1) = " + k.phi,
+    k.e + " × " + k.d + " mod " + k.phi + " = 1",
+    "Clé publique (n, e) = (" + k.n + ", " + k.e + ")",
+    "Clé privée (n, d) = (" + k.n + ", " + k.d + ")"
+  ].join("\n");
+}
+
+function enveloppe(auteur, nom, algo, chiffre, cle) {
+  const carte = document.createElement("article");
+  function ajouter(tag, texte = "") {
+    const element = document.createElement(tag);
+    element.textContent = texte;
+    carte.append(element);
+    return element;
+  }
+  ajouter("strong", auteur + " → " + nom + " · " + algo.toUpperCase());
+  ajouter("p", "Message sur le canal : " + chiffre);
+  const ouvrir = ajouter("button", "Ouvrir côté " + nom);
+  const lecture = ajouter("output");
+  action(ouvrir, lecture, async () => {
+    const r = algo === "rsa"
+      ? await tp3("dechiffrer", {n:cle.n, d:cle.d, valeur:chiffre})
+      : await calcul({algorithme:algo, operation:"dechiffrer", message:chiffre, cle});
+    lecture.textContent = algo === "rsa"
+      ? nom + " calcule " + chiffre + "^" + cle.d + " mod " + cle.n + " = " + r.resultat
+      : nom + " lit : " + r.resultat;
+  });
+  if (algo === "rsa") {
+    const observer = ajouter("button", "Ève · Factoriser la clé publique");
+    const enquete = ajouter("output");
+    action(observer, enquete, async () => {
+      const k = await tp3("factoriser", {n:cle.n, e:cle.e});
+      const r = await tp3("dechiffrer", {n:k.n, d:k.d, valeur:chiffre});
+      enquete.textContent = k.n + " = " + k.p + " × " + k.q + "\nφ = " + k.phi +
+        ", d = " + k.d + "\nÈve retrouve le message : " + r.resultat;
+    });
+  }
+  id("vide").hidden = true;
+  id("fil").prepend(carte);
+}
+
+id("auteur").onchange = aide;
+id("personne").onchange = afficherCles;
+id("algo").onchange = () => {
+  const valeurs = exemples[id("algo").value] || ["", "9"];
+  [id("cle").value, id("message").value] = valeurs;
+  id("erreur").textContent = "";
+  aide();
+};
+
+action(id("generer"), id("paire"), async () => {
+  const nom = id("personne").value;
+  cles[nom] = await tp3("cles", {p:id("p").value, q:id("q").value, e:id("e").value});
+  afficherCles();
+  aide();
+});
+action(id("envoyer"), id("erreur"), async () => {
+  const auteur = id("auteur").value;
+  const nom = destinataire();
+  const algo = id("algo").value;
+  const message = id("message").value;
+  if (!message.trim()) throw new Error("Entre un message.");
+  const cle = algo === "rsa" ? cles[nom] : id("cle").value;
+  const r = algo === "rsa"
+    ? await tp3("chiffrer", {n:cle.n, e:cle.e, valeur:message})
+    : await calcul({algorithme:algo, operation:"chiffrer", message, cle});
+  enveloppe(auteur, nom, algo, r.resultat, cle);
+});
+action(id("comparer"), id("empreintes"), async () => {
+  const r = await tp3("empreintes", {original:id("original").value, recu:id("recu").value});
+  id("empreintes").textContent = "Envoyé : " + r.original + "\nReçu : " + r.recu +
+    "\n" + (r.identiques ? "Empreintes identiques." : "Le message a changé.");
+});
+action(id("voir"), id("defi"), async () => {
+  id("defi").textContent = (await tp3("voir_defi")).empreinte;
+});
+action(id("resoudre"), id("defi"), async () => {
+  const r = await tp3("resoudre_defi");
+  id("defi").textContent = "Mot retrouvé : " + r.mot + "\nEssais : " + r.essais + "\nSHA-256 : " + r.empreinte;
+});
+
+try {
+  [cles.Bob, cles.Alice] = await Promise.all([
+    tp3("cles", {p:5, q:11, e:3}), tp3("cles", {p:11, q:17, e:7})
+  ]);
+  afficherCles();
+  aide();
+  id("envoyer").disabled = false;
+  id("generer").disabled = false;
+} catch (erreur) {
+  id("erreur").textContent = "Chargement des clés impossible : " + erreur.message;
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# CryptoBox — TP1 et TP2
+# CryptoBox — TP1, TP2 et TP3
 
 CryptoBox est un laboratoire local de cryptographie classique. Le TP1 regroupe César, la substitution et la transposition. Le TP2 ajoute Vigenère, la recherche d’une clé de longueur connue et le bonus où seul le chiffré est fourni. Python effectue les calculs. Le navigateur affiche le disque de César, les grilles et les résultats.
 
@@ -17,7 +17,7 @@ CryptoBox est un laboratoire local de cryptographie classique. Le TP1 regroupe C
 4. Ouvrir [CryptoBox sur cet ordinateur](http://127.0.0.1:8000). Garder le terminal ouvert pendant le TP.
 5. Arrêter le serveur avec `Ctrl+C`.
 
-Python 3 suffit. Si votre installation utilise la commande `python`, exécuter `python app.py`. Sous macOS ou Linux, utiliser `python3 app.py`. Les deux ateliers fonctionnent hors ligne. Les pages sont servies par Python, qui assemble le formulaire partagé et reçoit les demandes de calcul.
+Python 3.8 ou plus récent suffit. Si votre installation utilise la commande `python`, exécuter `python app.py`. Sous macOS ou Linux, utiliser `python3 app.py`. Les trois ateliers fonctionnent hors ligne. Les pages sont servies par Python, qui assemble le formulaire partagé et reçoit les demandes de calcul.
 
 ## Saisir un message
 
@@ -130,3 +130,11 @@ py -m unittest -v
 ```
 
 Les tests couvrent les exemples des deux séances, les deux sens de Vigenère, les positions des séparateurs, les X finaux, les clés invalides, la méthode du E, le profil français et le bonus. Le serveur écoute uniquement sur la boucle locale. Les algorithmes classiques de ces ateliers sont destinés au travail pédagogique.
+<<<<<<< HEAD
+=======
+## TP3 · Salle de transmission
+
+Ouvrir **Salle de transmission** depuis le menu. Alice et Bob échangent leurs rôles sur un seul écran. Le canal conserve les enveloppes jusqu’au rechargement. En RSA jouet, saisir un entier compris entre 0 et n − 1. Pour échanger du texte, choisir l’un des quatre chiffrements des TP1 et TP2.
+
+Avec les clés initiales de Bob (p = 5, q = 11, e = 3), Alice envoie 9. Le canal affiche 14. Bob ouvre l’enveloppe et retrouve 9 avec d = 27. Le bouton d’Ève montre la factorisation de 55 puis le déchiffrement. La section SHA-256 compare deux textes UTF-8, espaces et accents compris. Le bonus teste les mots de quatre lettres minuscules pour retrouver le mot correspondant à l’empreinte fournie dans le défi de démonstration.
+>>>>>>> 58b8a91 (Ajout du TP3 : salle de transmission, RSA et SHA-256)

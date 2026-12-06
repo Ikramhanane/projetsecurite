@@ -5,6 +5,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from tp3 import calcul_tp3
+
 from crypto import (
     casser_vigenere, cesar_chiffrer, cesar_dechiffrer, estimer_cle, proposer_cesar,
     substitution_chiffrer, substitution_dechiffrer, transposition_chiffrer,
@@ -17,6 +19,8 @@ PAGES = {
     "/": "index.html",
     "/tp1": "index.html",
     "/index.html": "index.html",
+    "/tp3": "tp3.html",
+    "/tp3.html": "tp3.html",
     "/tp2": "tp2.html",
     "/tp2.html": "tp2.html",
 }
@@ -44,6 +48,9 @@ def executer_calcul(donnees):
             raise ValueError("Les champs de saisie doivent être du texte.")
 
     algo = donnees.get("algorithme")
+    if algo == "tp3":
+        return calcul_tp3(donnees)
+
     op = donnees.get("operation")
     message = donnees.get("message", "")
     cle = donnees.get("cle", "")
