@@ -10,12 +10,11 @@ CryptoBox est un laboratoire local de cryptographie classique. Le TP1 regroupe C
    ```powershell
    py app.py
    ```
-   # voici notre platforme:
-   <img width="946" height="439" alt="image" src="https://github.com/user-attachments/assets/0fa778e9-e613-49e7-9d1e-08c75a794915" />
 
+   <img width="946" height="439" alt="Accueil de la plateforme CryptoBox" src="https://github.com/user-attachments/assets/0fa778e9-e613-49e7-9d1e-08c75a794915" />
 
-4. Ouvrir [CryptoBox sur cet ordinateur](http://127.0.0.1:8000). Garder le terminal ouvert pendant le TP.
-5. Arrêter le serveur avec `Ctrl+C`.
+3. Ouvrir [CryptoBox sur cet ordinateur](http://127.0.0.1:8000). Garder le terminal ouvert pendant le TP.
+4. Arrêter le serveur avec `Ctrl+C`.
 
 Python 3.8 ou plus récent suffit. Si votre installation utilise la commande `python`, exécuter `python app.py`. Sous macOS ou Linux, utiliser `python3 app.py`. Les trois ateliers fonctionnent hors ligne. Les pages sont servies par Python, qui assemble le formulaire partagé et reçoit les demandes de calcul.
 
@@ -35,34 +34,36 @@ Le bouton **Exemple** charge des données d’entraînement pour l’opération 
 | Transposition | Les lettres remplissent la grille en lignes. Les colonnes sont lues dans l’ordre alphabétique du mot-clé. Les ex æquo se lisent de gauche à droite. | `RENDEZ VOUS A MIDI` avec `PORTE` donne `ESIEVM RZAN O IDUD`. |
 
 En transposition, seuls les caractères A à Z entrent dans la grille. Les séparateurs reprennent leur place dans le texte de sortie et les X supplémentaires apparaissent à la fin. Le déchiffrement garde ces X car le vrai message peut lui-même finir par X. En César, la clé 0 reste disponible pour les opérations manuelles.
-#Voici les captures du TP1:
-Cesar (chiffrer)
-<img width="935" height="445" alt="image" src="https://github.com/user-attachments/assets/7e1ad4fa-b33f-41bb-bde4-e2243140811b" />
-Cesar (déchiffrer)
-<img width="950" height="444" alt="image" src="https://github.com/user-attachments/assets/18a2c35e-046c-45f7-8882-ab5ae7d1df3a" />
+
+### Captures du TP1
+
+César (chiffrer)
+
+<img width="935" height="445" alt="Chiffrement César" src="https://github.com/user-attachments/assets/7e1ad4fa-b33f-41bb-bde4-e2243140811b" />
+
+César (déchiffrer)
+
+<img width="950" height="444" alt="Déchiffrement César" src="https://github.com/user-attachments/assets/18a2c35e-046c-45f7-8882-ab5ae7d1df3a" />
+
 Force brute
-<img width="952" height="445" alt="image" src="https://github.com/user-attachments/assets/c6221ca7-bbf5-45a6-88eb-a78ddc0511a6" />
+
+<img width="952" height="445" alt="Force brute de César" src="https://github.com/user-attachments/assets/c6221ca7-bbf5-45a6-88eb-a78ddc0511a6" />
+
 Substitution (chiffrer)
-<img width="949" height="443" alt="image" src="https://github.com/user-attachments/assets/a6d502d2-d773-4d1c-be6e-8892b1befbe5" />
+
+<img width="949" height="443" alt="Chiffrement par substitution" src="https://github.com/user-attachments/assets/a6d502d2-d773-4d1c-be6e-8892b1befbe5" />
+
 Substitution (déchiffrer)
-<img width="950" height="443" alt="image" src="https://github.com/user-attachments/assets/a9c750ce-83e4-417c-8715-6c8d6fbc249a" />
+
+<img width="950" height="443" alt="Déchiffrement par substitution" src="https://github.com/user-attachments/assets/a9c750ce-83e4-417c-8715-6c8d6fbc249a" />
+
 Transposition (chiffrer)
-<img width="953" height="446" alt="image" src="https://github.com/user-attachments/assets/7d9a0ffc-0d7d-4126-8acd-cae5bb5f11af" />
-Transposition (dechiffrer)
-<img width="947" height="447" alt="image" src="https://github.com/user-attachments/assets/0c71674c-8221-4ecc-bb79-e852789e7a54" />
 
+<img width="953" height="446" alt="Chiffrement par transposition" src="https://github.com/user-attachments/assets/7d9a0ffc-0d7d-4126-8acd-cae5bb5f11af" />
 
+Transposition (déchiffrer)
 
-
-
-
-
-
-
-
-
-
-
+<img width="947" height="447" alt="Déchiffrement par transposition" src="https://github.com/user-attachments/assets/0c71674c-8221-4ecc-bb79-e852789e7a54" />
 
 ## TP2 · Partie A et challenge 1
 
@@ -87,24 +88,26 @@ Pour le challenge 1, ouvrir **Chiffre de Vigenère → Déchiffrer**, coller le 
 5. Si le E domine rarement dans certaines colonnes, essayer **Profil français**. Cette option compare les 26 décalages avec les fréquences de tout l’alphabet français. Elle peut donc donner une proposition différente.
 
 Pour le challenge 2, **la clé retrouvée est la réponse**. Le sélecteur **Format à copier** produit exactement la chaîne demandée. Par exemple, une clé d’entraînement `LUNE` se copie sous la forme `LUNE` ou `BSD{LUNE}`, selon la consigne.
+
 Vigenère (chiffrer)
-<img width="951" height="438" alt="image" src="https://github.com/user-attachments/assets/84720ad8-e207-4e3a-b014-02ad51b9ae44" />
-Vigenère (dechiffrer)
-<img width="952" height="442" alt="image" src="https://github.com/user-attachments/assets/7c5fe52e-2bf7-4c3b-af17-4d542f9391de" />
+
+<img width="951" height="438" alt="Chiffrement Vigenère" src="https://github.com/user-attachments/assets/84720ad8-e207-4e3a-b014-02ad51b9ae44" />
+
+Vigenère (déchiffrer)
+
+<img width="952" height="442" alt="Déchiffrement Vigenère" src="https://github.com/user-attachments/assets/7c5fe52e-2bf7-4c3b-af17-4d542f9391de" />
+
 Retrouver la clé
-<img width="935" height="440" alt="image" src="https://github.com/user-attachments/assets/f24b6f16-85c7-4e0a-8348-462b4d2767c7" />
 
-
-
-
+<img width="935" height="440" alt="Recherche de la clé" src="https://github.com/user-attachments/assets/f24b6f16-85c7-4e0a-8348-462b4d2767c7" />
 
 ## Bonus · La clé seule
 
 Ouvrir **Bonus**, coller le chiffré et cliquer sur **Estimer la clé**. Pour chaque longueur candidate de 2 à 10 qui laisse au moins deux lettres par colonne, le programme estime la meilleure lettre par colonne avec le profil français. Il additionne les scores et applique une pénalité par lettre de clé pour limiter les solutions artificiellement longues. Si le motif se répète exactement, sa période minimale est retenue. Par exemple, `CLECLE` se réduit à `CLE`.
 
 Le résultat copiable contient uniquement la clé proposée au format choisi. Aucune longueur n’est à saisir ni à remettre. Les fréquences donnent une estimation, surtout lorsque le texte est court ou contient principalement des noms propres. Les textes fournis par le bouton **Exemple** servent à s’entraîner. Les flags à remettre proviennent des sujets propres au binôme.
-<img width="948" height="445" alt="image" src="https://github.com/user-attachments/assets/21684b38-d133-420a-b301-23cd1097a7b2" />
 
+<img width="948" height="445" alt="Estimation de la clé" src="https://github.com/user-attachments/assets/21684b38-d133-420a-b301-23cd1097a7b2" />
 
 ## Fichiers
 
@@ -129,12 +132,50 @@ Depuis le dossier du projet, exécuter les tests.
 py -m unittest -v
 ```
 
-Les tests couvrent les exemples des deux séances, les deux sens de Vigenère, les positions des séparateurs, les X finaux, les clés invalides, la méthode du E, le profil français et le bonus. Le serveur écoute uniquement sur la boucle locale. Les algorithmes classiques de ces ateliers sont destinés au travail pédagogique.
-<<<<<<< HEAD
-=======
-## TP3 · Salle de transmission
+Les tests couvrent les exemples des deux premières séances, les deux sens de Vigenère, les positions des séparateurs, les X finaux, les clés invalides, la méthode du E, le profil français et le bonus. Le serveur écoute uniquement sur la boucle locale. Les algorithmes classiques de ces ateliers sont destinés au travail pédagogique.
 
-Ouvrir **Salle de transmission** depuis le menu. Alice et Bob échangent leurs rôles sur un seul écran. Le canal conserve les enveloppes jusqu’au rechargement. En RSA jouet, saisir un entier compris entre 0 et n − 1. Pour échanger du texte, choisir l’un des quatre chiffrements des TP1 et TP2.
+## TP3 · RSA jouet et empreintes
 
-Avec les clés initiales de Bob (p = 5, q = 11, e = 3), Alice envoie 9. Le canal affiche 14. Bob ouvre l’enveloppe et retrouve 9 avec d = 27. Le bouton d’Ève montre la factorisation de 55 puis le déchiffrement. La section SHA-256 compare deux textes UTF-8, espaces et accents compris. Le bonus teste les mots de quatre lettres minuscules pour retrouver le mot correspondant à l’empreinte fournie dans le défi de démonstration.
->>>>>>> 58b8a91 (Ajout du TP3 : salle de transmission, RSA et SHA-256)
+Ouvrir **Salle de transmission** depuis l’accueil. Le serveur local sert la page `tp3.html` et appelle les calculs RSA de `tp3.py`.
+
+### A · Comment les clés sont calculées
+
+Choisir deux nombres premiers distincts p et q, calculer n = pq et φ = (p − 1)(q − 1). L’exposant public e doit être compris strictement entre 1 et φ et être premier avec φ. Le programme vérifie la primalité par divisions successives et calcule le PGCD avec les divisions de l’algorithme d’Euclide. Il essaie ensuite d = 1, 2, … jusqu’à obtenir (e × d) mod φ = 1.
+
+La clé publique est (n, e) et la clé privée est (n, d). Pour calculer une puissance modulo n, le programme part de 1 et répète une multiplication suivie du reste de la division par n à chaque étape. La factorisation essaie les diviseurs à partir de 2 tant que leur carré est inférieur ou égal à n. Ces méthodes sont destinées aux petits nombres du TP.
+
+| Exercice | Saisie | Résultat |
+|---|---|---|
+| Fabriquer les clés d’Ahmed | p = 5, q = 11, e = 3 | n = 55, φ = 40, d = 27 |
+| Transmettre un entier | Ali envoie 9 à Ahmed | Le canal affiche 14 et Ahmed retrouve 9 |
+| Chiffrer un mot | Choisir le format Mot, cliquer sur Exemple puis Chiffrer et envoyer | BSD devient 1 2 27 avec la clé initiale d’Ahmed |
+| Déchiffrer le mot | Cliquer sur Ouvrir côté Ahmed dans l’enveloppe | Ahmed lit BSD |
+| Factoriser | Cliquer sur le bouton d’Ève dans cette enveloppe | Ève retrouve également BSD |
+
+En mode Mot, A vaut 0 et Z vaut 25. Chaque lettre occupe un bloc et n doit dépasser 25. En mode Nombre, la valeur doit être comprise entre 0 et n − 1.
+
+![Ahmed et Ève retrouvent le nombre 9](captures/rsa-transmission.png)
+
+![Chiffrement du mot BSD lettre par lettre](captures/rsa-mot.png)
+
+### B · Contrôler un texte ou un fichier
+
+SHA-256 transforme une suite d’octets en une empreinte de 256 bits, affichée avec 64 caractères hexadécimaux. Pour le texte, Python utilise `hashlib.sha256` sur les octets UTF-8. Essayer `abc` dans les deux zones, puis modifier une lettre dans la deuxième. Une différence d’espace ou de retour à la ligne change aussi les octets.
+
+Pour un fichier, sélectionner le premier fichier puis cliquer sur **Calculer les empreintes**. Pour comparer, sélectionner aussi un deuxième fichier. Le navigateur utilise la fonction SHA-256 standard de Web Crypto sur les octets des fichiers, y compris pour un PDF, une image ou un fichier vide. Le nom du fichier ne participe pas au calcul.
+
+![Comparaison de deux textes et de deux fichiers binaires](captures/sha256.png)
+
+### Bonus · Quatre majuscules
+
+**Voir l’empreinte** et **Résoudre le défi** utilisent l’empreinte de démonstration intégrée. Le programme parcourt les mots de AAAA à ZZZZ et affiche le mot correspondant et le nombre d’essais.
+
+Pour essayer la vérification :
+
+1. Cliquer sur **Exemple** dans la section **Bonus · Le mot de quatre lettres**. Les deux champs se remplissent avec `LUNE` et son empreinte.
+2. Cliquer sur **Vérifier le mot proposé**. L’application affiche **Le mot correspond.**
+3. Remplacer `LUNE` par `LUNA` et cliquer à nouveau sur **Vérifier le mot proposé**. L’application affiche **Empreinte différente.**
+
+### Tests
+
+Exécuter `py -m unittest -v` depuis le dossier du projet. Le fichier `test_tp3.py` couvre les deux exemples RSA, l’alphabet complet, les clés et blocs invalides, les empreintes de texte et le bonus de démonstration.
