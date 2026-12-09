@@ -154,9 +154,11 @@ La clé publique est (n, e) et la clé privée est (n, d). Pour calculer une pui
 
 En mode Mot, A vaut 0 et Z vaut 25. Chaque lettre occupe un bloc et n doit dépasser 25. En mode Nombre, la valeur doit être comprise entre 0 et n − 1.
 
-![Ahmed et Ève retrouvent le nombre 9](captures/rsa-transmission.png)
+<img width="875" height="439" alt="image" src="https://github.com/user-attachments/assets/cdaf5e03-96fd-4890-bfd1-f4a0032164ae" />
 
-![Chiffrement du mot BSD lettre par lettre](captures/rsa-mot.png)
+
+<img width="794" height="301" alt="image" src="https://github.com/user-attachments/assets/8fa7e1a9-10a0-4387-bb5e-3899f4e35e4f" />
+
 
 ### B · Contrôler un texte ou un fichier
 
@@ -164,7 +166,8 @@ SHA-256 transforme une suite d’octets en une empreinte de 256 bits, affichée 
 
 Pour un fichier, sélectionner le premier fichier puis cliquer sur **Calculer les empreintes**. Pour comparer, sélectionner aussi un deuxième fichier. Le navigateur utilise la fonction SHA-256 standard de Web Crypto sur les octets des fichiers, y compris pour un PDF, une image ou un fichier vide. Le nom du fichier ne participe pas au calcul.
 
-![Comparaison de deux textes et de deux fichiers binaires](captures/sha256.png)
+<img width="851" height="407" alt="image" src="https://github.com/user-attachments/assets/42efe34d-6367-4685-98e2-f2894050a9d4" />
+
 
 ### Bonus · Quatre majuscules
 
@@ -175,6 +178,7 @@ Pour essayer la vérification :
 1. Cliquer sur **Exemple** dans la section **Bonus · Le mot de quatre lettres**. Les deux champs se remplissent avec `LUNE` et son empreinte.
 2. Cliquer sur **Vérifier le mot proposé**. L’application affiche **Le mot correspond.**
 3. Remplacer `LUNE` par `LUNA` et cliquer à nouveau sur **Vérifier le mot proposé**. L’application affiche **Empreinte différente.**
+<img width="418" height="389" alt="image" src="https://github.com/user-attachments/assets/b3557011-b849-4eb7-89c7-82c267282ea5" />
 
 ### Tests
 
