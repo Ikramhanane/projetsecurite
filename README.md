@@ -205,9 +205,7 @@ with open("original.bin", "rb") as premier, open("copie.bin", "rb") as second:
 
 Le bonus exploite la contrainte de quatre majuscules. Il n’y a que 26⁴ = 456 976 candidats possibles. Pour chaque candidat, le programme calcule l’empreinte et la compare à la cible du sujet, `704f64357d63d4006558acb6d252b44823031cca86dc0386db281ec42e2a5801`.
 
-<<<<<<< HEAD
 ![Factorisation de 30227 et déchiffrement des blocs du groupe 22](captures/factorisation-groupe22.png)
-=======
 <img width="875" height="439" alt="image" src="https://github.com/user-attachments/assets/cdaf5e03-96fd-4890-bfd1-f4a0032164ae" />
 
 
@@ -237,4 +235,3 @@ Pour essayer la vérification :
 ### Tests
 
 Exécuter `py -m unittest -v` depuis le dossier du projet. Le fichier `test_tp3.py` couvre les deux exemples RSA, l’alphabet complet, les clés et blocs invalides, les empreintes de texte et le bonus de démonstration.
->>>>>>> 86eb9242467b857668569b5c20dc811a00303b11
