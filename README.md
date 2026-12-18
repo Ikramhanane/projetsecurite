@@ -205,4 +205,36 @@ with open("original.bin", "rb") as premier, open("copie.bin", "rb") as second:
 
 Le bonus exploite la contrainte de quatre majuscules. Il n’y a que 26⁴ = 456 976 candidats possibles. Pour chaque candidat, le programme calcule l’empreinte et la compare à la cible du sujet, `704f64357d63d4006558acb6d252b44823031cca86dc0386db281ec42e2a5801`.
 
+<<<<<<< HEAD
 ![Factorisation de 30227 et déchiffrement des blocs du groupe 22](captures/factorisation-groupe22.png)
+=======
+<img width="875" height="439" alt="image" src="https://github.com/user-attachments/assets/cdaf5e03-96fd-4890-bfd1-f4a0032164ae" />
+
+
+<img width="794" height="301" alt="image" src="https://github.com/user-attachments/assets/8fa7e1a9-10a0-4387-bb5e-3899f4e35e4f" />
+
+
+### B · Contrôler un texte ou un fichier
+
+SHA-256 transforme une suite d’octets en une empreinte de 256 bits, affichée avec 64 caractères hexadécimaux. Pour le texte, Python utilise `hashlib.sha256` sur les octets UTF-8. Essayer `abc` dans les deux zones, puis modifier une lettre dans la deuxième. Une différence d’espace ou de retour à la ligne change aussi les octets.
+
+Pour un fichier, sélectionner le premier fichier puis cliquer sur **Calculer les empreintes**. Pour comparer, sélectionner aussi un deuxième fichier. Le navigateur utilise la fonction SHA-256 standard de Web Crypto sur les octets des fichiers, y compris pour un PDF, une image ou un fichier vide. Le nom du fichier ne participe pas au calcul.
+
+<img width="851" height="407" alt="image" src="https://github.com/user-attachments/assets/42efe34d-6367-4685-98e2-f2894050a9d4" />
+
+
+### Bonus · Quatre majuscules
+
+**Voir l’empreinte** et **Résoudre le défi** utilisent l’empreinte de démonstration intégrée. Le programme parcourt les mots de AAAA à ZZZZ et affiche le mot correspondant et le nombre d’essais.
+
+Pour essayer la vérification :
+
+1. Cliquer sur **Exemple** dans la section **Bonus · Le mot de quatre lettres**. Les deux champs se remplissent avec `LUNE` et son empreinte.
+2. Cliquer sur **Vérifier le mot proposé**. L’application affiche **Le mot correspond.**
+3. Remplacer `LUNE` par `LUNA` et cliquer à nouveau sur **Vérifier le mot proposé**. L’application affiche **Empreinte différente.**
+<img width="418" height="389" alt="image" src="https://github.com/user-attachments/assets/b3557011-b849-4eb7-89c7-82c267282ea5" />
+
+### Tests
+
+Exécuter `py -m unittest -v` depuis le dossier du projet. Le fichier `test_tp3.py` couvre les deux exemples RSA, l’alphabet complet, les clés et blocs invalides, les empreintes de texte et le bonus de démonstration.
+>>>>>>> 86eb9242467b857668569b5c20dc811a00303b11
