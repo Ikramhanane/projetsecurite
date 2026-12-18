@@ -1,267 +1,155 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Salle de transmission · CryptoBox</title>
-<style>
-* {box-sizing:border-box}
-body {margin:0;background:#f4f4eb;color:#183b3a;font:16px/1.5 system-ui,sans-serif}
-header {background:#153b3b;color:white;padding:16px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-nav a {color:white;margin-right:12px}
-main {max-width:1080px;margin:auto;padding:24px 16px 50px}
-h1 {font:600 clamp(2.2rem,6vw,4rem)/1.1 Georgia,serif;margin:15px 0}
-h2 {font-size:1.25rem;margin:0 0 12px}
-.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
-section,details {padding:18px;border:1px solid #c6d3c8;border-radius:14px;background:#fffef7;min-width:0}
-summary,label {font-weight:650}
-summary {cursor:pointer}
-label {display:block;margin:10px 0 4px}
-input,select,textarea {width:100%;padding:8px;border:1px solid #8ca59c;border-radius:6px;background:white;color:inherit;font:inherit}
-textarea {min-height:75px;resize:vertical}
-button {background:#116258;color:white;border:0;border-radius:6px;padding:9px 12px;margin:8px 6px 0 0;cursor:pointer;font:inherit}
-button:disabled {opacity:.55}
-.nombres {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-article {border-left:4px solid #27766d;background:#ecf3ec;padding:10px;margin:12px 0}
-output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
-article p {white-space:pre-wrap;overflow-wrap:anywhere}
-[role=alert] {color:#983125}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSA jouet et SHA-256 · CryptoBox</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/tp3.js"></script>
 </head>
-<body>
-<header><strong>CryptoBox.</strong><nav aria-label="Ateliers">
-<a href="/tp1">TP1 · Classiques</a><a href="/tp2">TP2 · Vigenère</a>
-<a href="/tp3" aria-current="page">TP3 · Transmission</a></nav></header>
-<main>
-<h1>Salle de transmission</h1>
-<p>Jouez Ali et Ahmed sur le même écran. Observez le message sur le canal avant de l’ouvrir.</p>
-<div class="grid">
-<section>
-<h2>Écrire un message</h2>
-<label for="auteur">Qui écrit ?</label><select id="auteur"><option>Ali</option><option>Ahmed</option></select>
-<label for="algo">Chiffrement</label>
-<select id="algo"><option value="rsa">TP3 · RSA jouet</option><option value="cesar">TP1 · César</option>
-<option value="substitution">TP1 · Substitution</option><option value="transposition">TP1 · Transposition</option>
-<option value="vigenere">TP2 · Vigenère</option></select>
-<div id="partage" hidden><label for="cle">Clé partagée</label><input id="cle" maxlength="1000"></div>
-<div id="choix-format"><label for="format-rsa">Format RSA</label><select id="format-rsa"><option value="nombre">Nombre</option><option value="mot">Mot (A à Z)</option></select></div>
-<label for="message" id="etiquette">Nombre à transmettre</label><textarea id="message" maxlength="10000">9</textarea>
-<small id="aide"></small><br><button id="exemple-message">Exemple</button> <button id="envoyer" disabled>Chiffrer et envoyer</button>
-<output id="erreur" role="alert"></output>
-</section>
-<section><h2>Canal de transmission</h2><p id="vide">Les enveloppes apparaîtront ici.</p><div id="fil" aria-live="polite"></div></section>
-</div>
-<details open><summary>RSA · Fabriquer les clés</summary>
-<label for="personne">Propriétaire</label><select id="personne"><option>Ahmed</option><option>Ali</option></select>
-<div class="nombres"><div><label for="p">p</label><input id="p" type="number" value="5"></div>
-<div><label for="q">q</label><input id="q" type="number" value="11"></div>
-<div><label for="e">e</label><input id="e" type="number" value="3"></div></div>
-<button id="generer" disabled>Générer les clés</button><output id="paire" aria-live="polite"></output></details>
-<div class="grid"><section><h2>SHA-256 · Contrôler le texte reçu</h2>
-<label for="original">Texte envoyé</label><textarea id="original" maxlength="10000">Rendez-vous à 14h.</textarea>
-<label for="recu">Texte reçu</label><textarea id="recu" maxlength="10000">Rendez-vous à 15h.</textarea>
-<button id="exemple-texte">Exemple</button> <button id="comparer">Comparer les empreintes</button><output id="empreintes" aria-live="polite"></output></section>
-<section><h2>SHA-256 · Empreinte de fichiers</h2>
-<label for="fichier1">Premier fichier</label><input type="file" id="fichier1">
-<label for="fichier2">Deuxième fichier (facultatif)</label><input type="file" id="fichier2">
-<button id="hacher-fichiers">Calculer les empreintes</button><output id="sortie-fichiers" aria-live="polite"></output></section>
-<section><h2>Bonus · Le mot de quatre lettres</h2><p>Retrouvez le mot du défi parmi les combinaisons de AAAA à ZZZZ.</p>
-<button id="voir">Voir l’empreinte</button><button id="resoudre">Résoudre le défi</button>
-<output id="defi" aria-live="polite"></output>
-<p><button id="exemple-bonus">Exemple</button> Remplir les deux champs avec LUNE et son empreinte.</p>
-<label for="cible">Empreinte à vérifier (64 caractères hexadécimaux)</label><input id="cible" maxlength="64">
-<label for="candidat">Mot proposé (4 majuscules)</label><input id="candidat" maxlength="4">
-<button id="verifier-mot">Vérifier le mot proposé</button><output id="verification" aria-live="polite"></output></section></div>
-</main>
-<script type="module">
-const id = nom => document.getElementById(nom);
-const cles = {};
-const exemples = {
-  cesar: ["3", "BONJOUR AHMED !"],
-  substitution: ["QWERTYUIOPASDFGHJKLZXCVBNM", "BONJOUR AHMED !"],
-  transposition: ["PORTE", "RENDEZ VOUS A MIDI"],
-  vigenere: ["CLE", "ATTAQUE A L’AUBE"]
-};
-const destinataire = () => id("auteur").value === "Ali" ? "Ahmed" : "Ali";
+<body class="tp3">
+  <a class="skip" href="#operation">Aller à l’opération</a>
+  <header class="tp3-bar">
+    <a class="tp3-brand" href="/tp1">CryptoBox<span>.</span></a>
+    <div class="tp-links" aria-label="Travaux pratiques">
+      <a href="/tp1">TP1 · Classiques</a>
+      <a href="/tp2">TP2 · Vigenère</a>
+      <a href="/tp3" aria-current="page">TP3 · RSA et SHA-256</a>
+    </div>
+  </header>
+  <main class="tp3-main">
+    <h1>RSA jouet et SHA-256</h1>
+    <p class="tp3-intro">Choisissez une opération et modifiez les valeurs pour refaire le calcul.</p>
+    <div class="tp3-layout">
+      <nav class="tp3-menu" aria-label="Opérations du TP3">
+        <h2>RSA jouet</h2>
+        <a href="#cles">Fabriquer les clés</a>
+        <a href="#factoriser">Factoriser n</a>
+        <a href="#inverse">Trouver l’inverse d</a>
+        <a href="#chiffrer">Chiffrer</a>
+        <a href="#dechiffrer">Déchiffrer</a>
+        <h2>SHA-256</h2>
+        <a href="#texte">Empreinte d’un texte</a>
+        <a href="#fichiers">Empreintes de fichiers</a>
+        <h2>Groupe 22</h2>
+        <a href="#bonus">Bonus · Quatre lettres</a>
+      </nav>
+      <div id="operation" tabindex="-1">
+        <form class="panel" id="cles">
+          <h2>Fabriquer les clés</h2>
+          <p>Choisissez deux nombres premiers différents et un exposant public e.</p>
+          <div class="tp3-champs">
+            <label>Premier p<input name="p" type="number" min="2" max="997" required value="5"></label>
+            <label>Premier q<input name="q" type="number" min="2" max="997" required value="11"></label>
+            <label>Exposant e<input name="e" type="number" min="2" required value="3"></label>
+          </div>
+          <button type="submit" class="primary">Calculer les clés</button>
+          <output aria-live="polite"></output>
+        </form>
 
-async function calcul(donnees) {
-  const reponse = await fetch("/api/calcul", {
-    method: "POST", headers: {"Content-Type":"application/json"},
-    body: JSON.stringify(donnees)
-  });
-  const resultat = await reponse.json();
-  if (!reponse.ok) throw new Error(resultat.erreur || "Calcul impossible.");
-  return resultat;
-}
-const tp3 = (operation, champs = {}) => calcul({algorithme:"tp3", operation, ...champs});
+        <form class="panel" id="factoriser" hidden>
+          <h2>Factoriser n</h2>
+          <p>Entrez n pour retrouver p, q et φ. Ajoutez e pour calculer aussi la clé privée.</p>
+          <div class="tp3-champs">
+            <label>Module n<input name="n" type="number" min="2" max="999999" required value="55"></label>
+            <label>Exposant e (facultatif)<input name="e" type="number" min="2"></label>
+          </div>
+          <details>
+            <summary>Déchiffrer aussi un message avec la clé retrouvée</summary>
+            <label>Blocs chiffrés, séparés par des espaces
+              <textarea name="message" maxlength="21000" rows="2"></textarea>
+            </label>
+          </details>
+          <div class="tp3-actions">
+            <button type="submit" class="primary">Factoriser</button>
+            <button type="button" class="light-btn" data-exemple="public">Exemple</button>
+          </div>
+          <output aria-live="polite"></output>
+        </form>
 
-function action(bouton, sortie, operation) {
-  bouton.addEventListener("click", async () => {
-    bouton.disabled = true;
-    sortie.textContent = "";
-    try { await operation(); }
-    catch (erreur) { sortie.textContent = erreur.message; }
-    finally { bouton.disabled = false; }
-  });
-}
+        <form class="panel" id="inverse" hidden>
+          <h2>Trouver l’inverse d</h2>
+          <p>Le programme essaie d = 1, 2, 3… jusqu’à obtenir (e × d) mod φ = 1.</p>
+          <div class="tp3-champs">
+            <label>Exposant e<input name="e" type="number" min="2" required value="3"></label>
+            <label>Valeur de φ<input name="phi" type="number" min="3" required value="40"></label>
+          </div>
+          <button type="submit" class="primary">Trouver d</button>
+          <output aria-live="polite"></output>
+        </form>
 
-function aide() {
-  const rsa = id("algo").value === "rsa";
-  const nom = destinataire();
-  const k = cles[nom];
-  id("partage").hidden = rsa;
-  id("choix-format").hidden = !rsa;
-  const mot = id("format-rsa").value === "mot";
-  id("etiquette").textContent = rsa ? (mot ? "Mot à transmettre" : "Nombre à transmettre") : "Message";
-  id("aide").textContent = rsa && k
-    ? "Clé publique de " + nom + " : (" + k.n + ", " + k.e + "). " + (mot ? "A = 0, …, Z = 25. Le module doit dépasser 25." : "Entre 0 et " + (k.n-1) + ".")
-    : "Utilisez la même clé pour ouvrir l’enveloppe.";
-}
+        <form class="panel" id="chiffrer" hidden>
+          <h2>Chiffrer</h2>
+          <p>Utilisez la clé publique (n, e). Pour un mot, A vaut 0, Z vaut 25 et chaque lettre donne un nombre.</p>
+          <div class="tp3-champs">
+            <label>Module n<input name="n" type="number" required min="3" value="55"></label>
+            <label>Exposant e<input name="e" type="number" required min="1" value="3"></label>
+            <label>Format<select name="format"><option value="mot">Mot</option><option value="nombre">Nombre</option></select></label>
+          </div>
+          <label><span class="etiquette-message">Mot à chiffrer</span>
+            <textarea name="message" required maxlength="21000" rows="2">BSD</textarea>
+          </label>
+          <button type="submit" class="primary">Chiffrer</button>
+          <output aria-live="polite"></output>
+        </form>
 
-function afficherCles() {
-  const k = cles[id("personne").value];
-  if (!k) return;
-  for (const champ of ["p","q","e"]) id(champ).value = k[champ];
-  id("paire").textContent = [
-    "n = " + k.p + " × " + k.q + " = " + k.n,
-    "φ = (" + k.p + " − 1) × (" + k.q + " − 1) = " + k.phi,
-    k.e + " × " + k.d + " mod " + k.phi + " = 1",
-    "Clé publique (n, e) = (" + k.n + ", " + k.e + ")",
-    "Clé privée (n, d) = (" + k.n + ", " + k.d + ")"
-  ].join("\n");
-}
+        <form class="panel" id="dechiffrer" hidden>
+          <h2>Déchiffrer</h2>
+          <p>Utilisez la clé privée (n, d). Pour un mot, séparez les nombres chiffrés par des espaces.</p>
+          <div class="tp3-champs">
+            <label>Module n<input name="n" type="number" required min="3" value="55"></label>
+            <label>Exposant d<input name="d" type="number" required min="1" value="27"></label>
+            <label>Format<select name="format"><option value="mot">Mot</option><option value="nombre">Nombre</option></select></label>
+          </div>
+          <label><span class="etiquette-message">Blocs chiffrés du mot</span>
+            <textarea name="message" required maxlength="21000" rows="2">1 2 27</textarea>
+          </label>
+          <div class="tp3-actions">
+            <button type="submit" class="primary">Déchiffrer</button>
+            <button type="button" class="light-btn" data-exemple="prive">Exemple</button>
+          </div>
+          <output aria-live="polite"></output>
+        </form>
 
-function enveloppe(auteur, nom, algo, chiffre, cle, mot) {
-  function lireRSA(k) {
-    return mot ? tp3("dechiffrer_mot", {n:k.n, d:k.d, message:chiffre})
-               : tp3("dechiffrer", {n:k.n, d:k.d, valeur:chiffre});
-  }
-  const carte = document.createElement("article");
-  function ajouter(tag, texte = "") {
-    const element = document.createElement(tag);
-    element.textContent = texte;
-    carte.append(element);
-    return element;
-  }
-  ajouter("strong", auteur + " → " + nom + " · " + algo.toUpperCase());
-  ajouter("p", "Message sur le canal : " + chiffre);
-  const ouvrir = ajouter("button", "Ouvrir côté " + nom);
-  const lecture = ajouter("output");
-  action(ouvrir, lecture, async () => {
-    const r = algo === "rsa"
-      ? await lireRSA(cle)
-      : await calcul({algorithme:algo, operation:"dechiffrer", message:chiffre, cle});
-    lecture.textContent = algo === "rsa" && !mot
-      ? nom + " calcule " + chiffre + "^" + cle.d + " mod " + cle.n + " = " + r.resultat
-      : nom + " lit : " + r.resultat;
-  });
-  if (algo === "rsa") {
-    const observer = ajouter("button", "Ève · Factoriser la clé publique");
-    const enquete = ajouter("output");
-    action(observer, enquete, async () => {
-      const k = await tp3("factoriser", {n:cle.n, e:cle.e});
-      const r = await lireRSA(k);
-      enquete.textContent = k.n + " = " + k.p + " × " + k.q + "\nφ = " + k.phi +
-        ", d = " + k.d + "\nÈve retrouve le message : " + r.resultat;
-    });
-  }
-  id("vide").hidden = true;
-  id("fil").prepend(carte);
-}
+        <form class="panel" id="texte" hidden>
+          <h2>Empreinte d’un texte</h2>
+          <p>Chaque espace et chaque retour à la ligne compte. Vous pouvez aussi hacher le texte vide.</p>
+          <label>Texte en UTF-8<textarea name="original" maxlength="10000" rows="2">abc</textarea></label>
+          <button type="submit" value="hacher" class="primary">Calculer l’empreinte</button>
+          <details>
+            <summary>Comparer avec un deuxième texte</summary>
+            <label>Deuxième texte<textarea name="recu" maxlength="10000" rows="2">abc</textarea></label>
+            <button type="submit" value="comparer" class="light-btn">Comparer les textes</button>
+          </details>
+          <output aria-live="polite"></output>
+        </form>
 
-id("auteur").onchange = aide;
-id("personne").onchange = afficherCles;
-function chargerExempleMessage() {
-  const valeurs = exemples[id("algo").value] || ["", id("format-rsa").value === "mot" ? "BSD" : "9"];
-  [id("cle").value, id("message").value] = valeurs;
-  id("erreur").textContent = "";
-  aide();
-}
-id("algo").onchange = chargerExempleMessage;
-id("format-rsa").onchange = chargerExempleMessage;
-id("exemple-message").onclick = chargerExempleMessage;
+        <form class="panel" id="fichiers" hidden>
+          <h2>Empreintes de fichiers</h2>
+          <p>Choisissez un fichier pour hacher ses octets, ou deux fichiers pour comparer leur contenu.</p>
+          <label>Premier fichier<input type="file" name="premier" required></label>
+          <label>Deuxième fichier (pour la comparaison)<input type="file" name="second"></label>
+          <div class="tp3-actions">
+            <button type="submit" value="hacher" class="primary">Hacher le premier fichier</button>
+            <button type="submit" value="comparer" class="light-btn">Comparer les deux fichiers</button>
+          </div>
+          <output aria-live="polite"></output>
+        </form>
 
-action(id("generer"), id("paire"), async () => {
-  const nom = id("personne").value;
-  cles[nom] = await tp3("cles", {p:id("p").value, q:id("q").value, e:id("e").value});
-  afficherCles();
-  aide();
-});
-action(id("envoyer"), id("erreur"), async () => {
-  const auteur = id("auteur").value;
-  const nom = destinataire();
-  const algo = id("algo").value;
-  const message = id("message").value;
-  if (!message.trim()) throw new Error("Entre un message.");
-  const cle = algo === "rsa" ? cles[nom] : id("cle").value;
-  const mot = algo === "rsa" && id("format-rsa").value === "mot";
-  const r = algo === "rsa"
-    ? await tp3(mot ? "chiffrer_mot" : "chiffrer", {n:cle.n, e:cle.e, valeur:message, message})
-    : await calcul({algorithme:algo, operation:"chiffrer", message, cle});
-  enveloppe(auteur, nom, algo, r.resultat, cle, mot);
-});
-id("exemple-texte").onclick = () => {
-  id("original").value = "Rendez-vous à 14h.";
-  id("recu").value = "Rendez-vous à 15h.";
-  id("empreintes").textContent = "";
-};
-action(id("comparer"), id("empreintes"), async () => {
-  const r = await tp3("empreintes", {original:id("original").value, recu:id("recu").value});
-  id("empreintes").textContent = "Envoyé : " + r.original + "\nReçu : " + r.recu +
-    "\n" + (r.identiques ? "Empreintes identiques." : "Le message a changé.");
-});
-action(id("voir"), id("defi"), async () => {
-  id("defi").textContent = (await tp3("voir_defi")).empreinte;
-});
-action(id("resoudre"), id("defi"), async () => {
-  const r = await tp3("resoudre_defi");
-  id("defi").textContent = "Mot retrouvé : " + r.mot + "\nEssais : " + r.essais + "\nSHA-256 : " + r.empreinte;
-});
-
-async function empreinteFichier(fichier) {
-  const octets = await fichier.arrayBuffer();
-  const digest = await crypto.subtle.digest("SHA-256", octets);
-  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
-}
-action(id("hacher-fichiers"), id("sortie-fichiers"), async () => {
-  const premier = id("fichier1").files[0];
-  const second = id("fichier2").files[0];
-  if (!premier) throw new Error("Sélectionne le premier fichier.");
-  const a = await empreinteFichier(premier);
-  const lignes = [premier.name + " : " + a];
-  if (second) {
-    const b = await empreinteFichier(second);
-    lignes.push(second.name + " : " + b, a === b ? "Empreintes identiques." : "Les fichiers sont différents.");
-  }
-  id("sortie-fichiers").textContent = lignes.join("\n");
-});
-action(id("exemple-bonus"), id("verification"), async () => {
-  const r = await tp3("voir_defi");
-  id("cible").value = r.empreinte;
-  id("candidat").value = "LUNE";
-  id("verification").textContent = "Exemple chargé. Clique sur « Vérifier le mot proposé ».";
-});
-action(id("verifier-mot"), id("verification"), async () => {
-  const cible = id("cible").value.trim().toLowerCase();
-  const mot = id("candidat").value;
-  if (!/^[0-9a-f]{64}$/.test(cible)) throw new Error("Empreinte SHA-256 invalide.");
-  if (!/^[A-Z]{4}$/.test(mot)) throw new Error("Entre quatre lettres de A à Z.");
-  const r = await tp3("empreintes", {original:mot, recu:mot});
-  id("verification").textContent = r.original === cible ? "Le mot correspond." : "Empreinte différente.";
-});
-
-try {
-  [cles.Ahmed, cles.Ali] = await Promise.all([
-    tp3("cles", {p:5, q:11, e:3}), tp3("cles", {p:11, q:17, e:7})
-  ]);
-  afficherCles();
-  aide();
-  id("envoyer").disabled = false;
-  id("generer").disabled = false;
-} catch (erreur) {
-  id("erreur").textContent = "Chargement des clés impossible : " + erreur.message;
-}
-</script>
+        <form class="panel" id="bonus" hidden>
+          <h2>Bonus · Quatre lettres</h2>
+          <p>Le programme teste les mots de AAAA à ZZZZ et compare leur SHA-256 à l’empreinte du sujet.</p>
+          <label>Empreinte du groupe 22<input name="cible" readonly></label>
+          <button type="submit" value="chercher" class="primary">Rechercher le mot du groupe 22</button>
+          <details>
+            <summary>Vérifier un mot proposé</summary>
+            <label>Mot de quatre lettres majuscules<input name="candidat" maxlength="4" autocomplete="off"></label>
+            <button type="submit" value="verifier" class="light-btn">Vérifier le mot</button>
+          </details>
+          <output aria-live="polite"></output>
+        </form>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
