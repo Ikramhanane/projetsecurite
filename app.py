@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from tp3 import calcul_tp3
+from tp3 import calcul_tp3, comparer_fichiers, empreinte_fichier
 
 from crypto import (
     casser_vigenere, cesar_chiffrer, cesar_dechiffrer, estimer_cle, proposer_cesar,
@@ -29,6 +29,7 @@ ASSETS = {
     "/style.css": "text/css",
     "/atelier.js": "text/javascript",
     "/instrument.js": "text/javascript",
+    "/tp3.js": "text/javascript",
 }
 
 TRANSFORMATIONS = {
@@ -129,13 +130,30 @@ class Application(BaseHTTPRequestHandler):
         else:
             self.send_error(404)
 
+    def recevoir_fichiers(self, longueur):
+        if self.headers.get_content_type() != "application/octet-stream":
+            raise ValueError("Le fichier doit être envoyé en binaire.")
+        if longueur < 0:
+            raise ValueError("Taille du fichier manquante ou incorrecte.")
+        if self.path == "/api/fichier":
+            return {"empreinte": empreinte_fichier(self.rfile, longueur)}
+
+        # La requête contient les octets du premier fichier, puis ceux du second.
+        taille_1 = int(self.headers.get("X-Taille-Premier", "-1"))
+        if not 0 <= taille_1 <= longueur:
+            raise ValueError("Taille du premier fichier incorrecte.")
+        return comparer_fichiers(self.rfile, self.rfile, taille_1, longueur - taille_1)
+
     def do_POST(self):
-        if self.path != "/api/calcul":
+        if self.path not in {"/api/calcul", "/api/fichier", "/api/comparer-fichiers"}:
             self.send_error(404)
             return
 
         try:
-            longueur = int(self.headers.get("Content-Length", "0"))
+            longueur = int(self.headers.get("Content-Length", "-1"))
+            if self.path != "/api/calcul":
+                self.envoyer_json(self.recevoir_fichiers(longueur))
+                return
 
             if not 0 < longueur <= 300000:
                 self.envoyer_json({"erreur": "Demande vide ou trop volumineuse."}, 413)
