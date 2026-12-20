@@ -235,3 +235,34 @@ Pour essayer la vérification :
 ### Tests
 
 Exécuter `py -m unittest -v` depuis le dossier du projet. Le fichier `test_tp3.py` couvre les deux exemples RSA, l’alphabet complet, les clés et blocs invalides, les empreintes de texte et le bonus de démonstration.
+
+## TP4 - L'interro a fuite
+
+### Fonctionnalites
+
+- Importation et affichage de la trace.
+- Importation et affichage des empreintes du carnet.
+- Saisie manuelle des scores de similarite.
+- Classement des scores par ordre decroissant.
+- Seuil de validation strictement superieur a 0.60.
+- Dechiffrement du message avec Vigenere.
+- Extraction du code et generation du flag.
+- Generation et telechargement du rapport Markdown.
+
+### Comparaison des empreintes
+
+Les scores sont calcules avec le programme OpenCV du professeur,
+puis saisis dans CryptoBox.
+Les scores des exemples sont fictifs.
+
+### Le piege
+
+Le coupable ne figure pas dans notre carnet initial.
+Si aucun score ne depasse 0.60, la reponse est INCONNU.
+
+### Tests unitaires
+
+40 tests Python executes avec succes.
+Ces tests ne couvrent pas la comparaison OpenCV ni
+les interactions JavaScript dans le navigateur.
+
