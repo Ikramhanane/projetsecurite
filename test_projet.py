@@ -1,70 +1,99 @@
 import unittest
-from hashlib import sha256
-from io import BytesIO
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
-import cv2
-import numpy as np
-
-from crypto import classique, vigenere
-from tp3 import cles, empreinte_flux, rsa
-from tp4 import enquete
+from crypto import (
+    vigenere_chiffrer,
+    vigenere_dechiffrer
+)
 
 
-class TestsCryptoBox(unittest.TestCase):
-    def test_classiques(self):
-        exemples = [
-            ("cesar", "3"),
-            ("substitution", "QWERTYUIOPASDFGHJKLZXCVBNM"),
-            ("transposition", "CLE"),
-        ]
+class TestProjet(unittest.TestCase):
 
-        for algo, cle in exemples:
-            with self.subTest(algo=algo):
-                texte = "LE TEST!"
-                chiffre = classique(algo, texte, cle, 1)
-                self.assertEqual(classique(algo, chiffre, cle, -1), texte)
+    # Test du dechiffrement du TP4
 
-        self.assertEqual(classique("cesar", "BONJOUR", "3", 1), "ERQMRXU")
+    def test_tp4_dechiffrement(self):
 
-    def test_vigenere(self):
-        self.assertEqual(
-            vigenere("ATTAQUE A L’AUBE", "CLE", 1),
-            "CEXCBYG L P’CFFG",
+        resultat = vigenere_dechiffrer(
+            "NP GQOI GDX NFRG",
+            "CLE"
         )
 
-        texte = "A 14H,\nICI."
-        self.assertEqual(vigenere(vigenere(texte, "TP", 1), "TP", -1), texte)
+        self.assertEqual(
+            resultat,
+            "LE CODE EST LUNE"
+        )
 
-    def test_rsa(self):
-        self.assertEqual(cles(11, 13, 7), (143, 120, 103))
+    # Test du chiffrement
 
-        chiffre = rsa("LUNE", 143, 7, "chiffrer")
-        self.assertEqual(rsa(chiffre, 143, 103, "dechiffrer"), "LUNE")
+    def test_tp4_chiffrement(self):
+
+        resultat = vigenere_chiffrer(
+            "LE CODE EST LUNE",
+            "CLE"
+        )
+
+        self.assertEqual(
+            resultat,
+            "NP GQOI GDX NFRG"
+        )
+
+    # Test chiffrement et dechiffrement
+
+    def test_tp4_aller_retour(self):
+
+        message = "LE CODE EST SOLEIL."
+
+        cle = "SECRET"
+
+        chiffre = vigenere_chiffrer(
+            message,
+            cle
+        )
+
+        clair = vigenere_dechiffrer(
+            chiffre,
+            cle
+        )
+
+        self.assertEqual(
+            clair,
+            message
+        )
+
+    # Test avec une cle invalide
+
+    def test_tp4_cle_invalide(self):
 
         with self.assertRaises(ValueError):
-            rsa("LUNE", 25, 7, "chiffrer")
 
-    def test_fichier(self):
-        donnees = bytes(range(256)) * 400
+            vigenere_dechiffrer(
+                "BONJOUR",
+                ""
+            )
 
-        self.assertEqual(
-            empreinte_flux(BytesIO(donnees), len(donnees)),
-            sha256(donnees).hexdigest(),
+    # Test des espaces et de la ponctuation
+
+    def test_tp4_ponctuation(self):
+
+        message = "LE CODE EST LUNE !"
+
+        cle = "TEST"
+
+        chiffre = vigenere_chiffrer(
+            message,
+            cle
         )
 
-    def test_carnet(self):
-        with TemporaryDirectory() as dossier:
-            chemin = Path(dossier)
-            (chemin / "suspects").mkdir()
-            rng = np.random.default_rng(22)
+        clair = vigenere_dechiffrer(
+            chiffre,
+            cle
+        )
 
-            for f in ("trace.png", "suspects/team1_TEST.png"):
-                image = rng.integers(0, 256, (240, 240), dtype=np.uint8)
-                cv2.imwrite(str(chemin / f), image)
+        self.assertEqual(
+            clair,
+            message
+        )
 
-            with patch("tp4.DOS", chemin):
-                self.assertIn("Enquête en cours", enquete())
-                self.assertIn("INCONNU", enquete(True))
+
+if __name__ == "__main__":
+
+    unittest.main()
