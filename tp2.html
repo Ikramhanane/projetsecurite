@@ -3,116 +3,231 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Chiffre de Vigenère · CryptoBox</title>
+
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/atelier.js"></script>
+
+  <style>
+    .sidebar {
+      max-height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar nav {
+      flex-shrink: 0;
+    }
+  </style>
+
 </head>
+
 <body data-tp="02">
+
   <a class="skip" href="#main">Aller au calcul</a>
 
   <div class="layout">
+
     <aside class="sidebar">
+
       <a href="/tp1" class="brand" aria-label="CryptoBox, accueil">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+
         CryptoBox<span class="brand-stop">.</span>
+
       </a>
 
       <nav aria-label="Ateliers de cryptographie">
-        <h2><span class="group-num">01</span> Chiffres classiques</h2>
+
+        <h2>
+          <span class="group-num">01</span>
+          Chiffres classiques
+        </h2>
 
         <a data-tool="cesar" href="/tp1#cesar">
           <b aria-hidden="true">↻</b>César
         </a>
+
         <a data-tool="substitution" href="/tp1#substitution">
           <b aria-hidden="true">⇄</b>Substitution
         </a>
+
         <a data-tool="transposition" href="/tp1#transposition">
           <b aria-hidden="true">▦</b>Transposition
         </a>
 
-        <h2><span class="group-num">02</span> Vigenère</h2>
+        <h2>
+          <span class="group-num">02</span>
+          Vigenère
+        </h2>
 
         <a data-tool="vigenere" href="/tp2#vigenere">
           <b aria-hidden="true">≋</b>Chiffre de Vigenère
         </a>
+
         <a data-tool="casseur" href="/tp2#casseur">
           <b aria-hidden="true">⌕</b>Retrouver la clé
         </a>
+
         <a data-tool="bonus" href="/tp2#bonus">
           <b aria-hidden="true">✧</b>Bonus
         </a>
-        <h2><span class="group-num">03</span> RSA et empreintes</h2>
-        <a href="/tp3"><b aria-hidden="true">#</b>RSA et SHA-256</a>
+
+        <h2>
+          <span class="group-num">03</span>
+          RSA et empreintes
+        </h2>
+
+        <a href="/tp3">
+          <b aria-hidden="true">#</b>RSA et SHA-256
+        </a>
+
+        <h2>
+          <span class="group-num">04</span>
+          Enquête
+        </h2>
+
+        <a href="/tp4">
+          <b aria-hidden="true">⌕</b>L'interro a fuité
+        </a>
+
       </nav>
 
       <div class="side-bottom">
-        <span class="local-dot"></span> Application locale
+        <span class="local-dot"></span>
+        Application locale
       </div>
+
     </aside>
 
     <main id="main">
+
       <header class="crumb">
+
         <span>Laboratoire</span>
+
         <span aria-hidden="true">/</span>
+
         <strong>TP 02</strong>
+
         <button id="guide-button" type="button">
-          <span aria-hidden="true">?</span> Guide des TP
+          <span aria-hidden="true">?</span>
+          Guide des TP
         </button>
+
       </header>
 
       <section class="hero" aria-labelledby="title">
+
         <div class="hero-text">
+
           <div class="kicker">
-            <span></span> MODULE 02 <i>/</i> Chiffre polyalphabétique
+            <span></span>
+            MODULE 02 <i>/</i> Chiffre polyalphabétique
           </div>
+
           <h1 id="title">Chiffre de Vigenère</h1>
+
           <p id="description">
-            Faites varier le décalage à chaque lettre en suivant un mot-clé répété.
+            Faites varier le décalage à chaque lettre
+            en suivant un mot-clé répété.
           </p>
+
         </div>
 
         <div class="figure">
+
           <canvas id="instrument" aria-hidden="true"></canvas>
+
           <div id="plate-label">FIG. 02</div>
+
         </div>
+
       </section>
 
       <!-- ATELIER -->
 
       <footer>
-        <span>CryptoBox <b>/</b> Laboratoire de cryptographie</span>
-        <span>TP 01 — 03</span>
+
+        <span>
+          CryptoBox <b>/</b> Laboratoire de cryptographie
+        </span>
+
+        <span>TP 01 — 04</span>
+
       </footer>
+
     </main>
+
   </div>
 
   <dialog id="guide">
+
     <div class="panel-head">
+
       <h2>Guide des TP</h2>
-      <button id="close-guide" class="light-btn" type="button">Fermer</button>
+
+      <button id="close-guide" class="light-btn" type="button">
+        Fermer
+      </button>
+
     </div>
 
     <h3>TP1 · Chiffres classiques</h3>
+
     <p>
-      Choisissez un algorithme, une opération et une clé. Le bouton « Exemple »
-      charge une saisie que vous pouvez modifier. « Réutiliser le texte »
+      Choisissez un algorithme, une opération et une clé.
+      Le bouton « Exemple » charge une saisie que vous
+      pouvez modifier. « Réutiliser le texte »
       prépare le calcul suivant.
     </p>
 
     <h3>TP2 · Challenges du binôme</h3>
+
     <p>
-      <strong>Challenge 1.</strong> Ouvrez Vigenère, choisissez « Déchiffrer »
-      et saisissez la clé donnée. Le flag se trouve dans le message clair.
+      <strong>Challenge 1.</strong>
+      Ouvrez Vigenère, choisissez « Déchiffrer »
+      et saisissez la clé donnée.
+      Le flag se trouve dans le message clair.
     </p>
+
     <p>
-      <strong>Challenge 2.</strong> Dans « Retrouver la clé », entrez le chiffré
-      et la longueur fournie. Vérifiez le clair, puis copiez la clé au format demandé.
+      <strong>Challenge 2.</strong>
+      Dans « Retrouver la clé », entrez le chiffré
+      et la longueur fournie.
+      Vérifiez le clair, puis copiez la clé au format demandé.
     </p>
+
     <p>
-      <strong>Bonus.</strong> Collez uniquement le texte chiffré. Choisissez KEY
-      ou BSD{KEY} selon l’énoncé. La réponse à copier contient uniquement la clé
-      dans ce format.
+      <strong>Bonus.</strong>
+      Collez uniquement le texte chiffré.
+      Choisissez KEY ou BSD{KEY} selon l’énoncé.
+      La réponse à copier contient uniquement
+      la clé dans ce format.
     </p>
+
+    <h3>TP3 · RSA et SHA-256</h3>
+
+    <p>
+      Fabriquez les clés RSA, factorisez le module n,
+      calculez l'inverse modulaire, chiffrez et déchiffrez
+      les messages et calculez les empreintes SHA-256.
+    </p>
+
+    <h3>TP4 · L'interro a fuité</h3>
+
+    <p>
+      Importez les images de votre enquête,
+      renseignez les scores obtenus avec le programme
+      du cours, déchiffrez le message avec Vigenère
+      et générez le rapport final.
+    </p>
+
   </dialog>
+
 </body>
 </html>

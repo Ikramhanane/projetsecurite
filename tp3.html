@@ -7,149 +7,464 @@
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/tp3.js"></script>
 </head>
+
 <body class="tp3">
+
   <a class="skip" href="#operation">Aller à l’opération</a>
+
   <header class="tp3-bar">
-    <a class="tp3-brand" href="/tp1">CryptoBox<span>.</span></a>
+
+    <a class="tp3-brand" href="/tp1">
+      CryptoBox<span>.</span>
+    </a>
+
     <div class="tp-links" aria-label="Travaux pratiques">
+
       <a href="/tp1">TP1 · Classiques</a>
+
       <a href="/tp2">TP2 · Vigenère</a>
-      <a href="/tp3" aria-current="page">TP3 · RSA et SHA-256</a>
+
+      <a href="/tp3" aria-current="page">
+        TP3 · RSA et SHA-256
+      </a>
+
+      <a href="/tp4">TP4 · Enquête</a>
+
     </div>
+
   </header>
+
   <main class="tp3-main">
+
     <h1>RSA jouet et SHA-256</h1>
-    <p class="tp3-intro">Choisissez une opération et modifiez les valeurs pour refaire le calcul.</p>
+
+    <p class="tp3-intro">
+      Choisissez une opération et modifiez
+      les valeurs pour refaire le calcul.
+    </p>
+
     <div class="tp3-layout">
+
       <nav class="tp3-menu" aria-label="Opérations du TP3">
+
         <h2>RSA jouet</h2>
+
         <a href="#cles">Fabriquer les clés</a>
         <a href="#factoriser">Factoriser n</a>
         <a href="#inverse">Trouver l’inverse d</a>
         <a href="#chiffrer">Chiffrer</a>
         <a href="#dechiffrer">Déchiffrer</a>
+
         <h2>SHA-256</h2>
+
         <a href="#texte">Empreinte d’un texte</a>
         <a href="#fichiers">Empreintes de fichiers</a>
+
         <h2>Groupe 22</h2>
+
         <a href="#bonus">Bonus · Quatre lettres</a>
+
       </nav>
+
       <div id="operation" tabindex="-1">
+
         <form class="panel" id="cles">
+
           <h2>Fabriquer les clés</h2>
-          <p>Choisissez deux nombres premiers différents et un exposant public e.</p>
+
+          <p>
+            Choisissez deux nombres premiers différents
+            et un exposant public e.
+          </p>
+
           <div class="tp3-champs">
-            <label>Premier p<input name="p" type="number" min="2" max="997" required value="5"></label>
-            <label>Premier q<input name="q" type="number" min="2" max="997" required value="11"></label>
-            <label>Exposant e<input name="e" type="number" min="2" required value="3"></label>
+
+            <label>
+              Premier p
+              <input name="p" type="number"
+                     min="2" max="997" required value="5">
+            </label>
+
+            <label>
+              Premier q
+              <input name="q" type="number"
+                     min="2" max="997" required value="11">
+            </label>
+
+            <label>
+              Exposant e
+              <input name="e" type="number"
+                     min="2" required value="3">
+            </label>
+
           </div>
-          <button type="submit" class="primary">Calculer les clés</button>
+
+          <button type="submit" class="primary">
+            Calculer les clés
+          </button>
+
           <output aria-live="polite"></output>
+
         </form>
+
 
         <form class="panel" id="factoriser" hidden>
+
           <h2>Factoriser n</h2>
-          <p>Entrez n pour retrouver p, q et φ. Ajoutez e pour calculer aussi la clé privée.</p>
+
+          <p>
+            Entrez n pour retrouver p, q et φ.
+            Ajoutez e pour calculer aussi la clé privée.
+          </p>
+
           <div class="tp3-champs">
-            <label>Module n<input name="n" type="number" min="2" max="999999" required value="55"></label>
-            <label>Exposant e (facultatif)<input name="e" type="number" min="2"></label>
-          </div>
-          <details>
-            <summary>Déchiffrer aussi un message avec la clé retrouvée</summary>
-            <label>Blocs chiffrés, séparés par des espaces
-              <textarea name="message" maxlength="21000" rows="2"></textarea>
+
+            <label>
+              Module n
+              <input name="n" type="number"
+                     min="2" max="999999"
+                     required value="55">
             </label>
-          </details>
-          <div class="tp3-actions">
-            <button type="submit" class="primary">Factoriser</button>
-            <button type="button" class="light-btn" data-exemple="public">Exemple</button>
+
+            <label>
+              Exposant e (facultatif)
+              <input name="e" type="number" min="2">
+            </label>
+
           </div>
+
+          <details>
+
+            <summary>
+              Déchiffrer aussi un message avec la clé retrouvée
+            </summary>
+
+            <label>
+              Blocs chiffrés, séparés par des espaces
+              <textarea name="message"
+                        maxlength="21000"
+                        rows="2"></textarea>
+            </label>
+
+          </details>
+
+          <div class="tp3-actions">
+
+            <button type="submit" class="primary">
+              Factoriser
+            </button>
+
+            <button type="button"
+                    class="light-btn"
+                    data-exemple="public">
+              Charger le sujet du groupe 22
+            </button>
+
+          </div>
+
           <output aria-live="polite"></output>
+
         </form>
+
 
         <form class="panel" id="inverse" hidden>
+
           <h2>Trouver l’inverse d</h2>
-          <p>Le programme essaie d = 1, 2, 3… jusqu’à obtenir (e × d) mod φ = 1.</p>
+
+          <p>
+            Le programme essaie d = 1, 2, 3…
+            jusqu’à obtenir (e × d) mod φ = 1.
+          </p>
+
           <div class="tp3-champs">
-            <label>Exposant e<input name="e" type="number" min="2" required value="3"></label>
-            <label>Valeur de φ<input name="phi" type="number" min="3" required value="40"></label>
+
+            <label>
+              Exposant e
+              <input name="e" type="number"
+                     min="2" required value="3">
+            </label>
+
+            <label>
+              Valeur de φ
+              <input name="phi" type="number"
+                     min="3" required value="40">
+            </label>
+
           </div>
-          <button type="submit" class="primary">Trouver d</button>
+
+          <button type="submit" class="primary">
+            Trouver d
+          </button>
+
           <output aria-live="polite"></output>
+
         </form>
+
 
         <form class="panel" id="chiffrer" hidden>
+
           <h2>Chiffrer</h2>
-          <p>Utilisez la clé publique (n, e). Pour un mot, A vaut 0, Z vaut 25 et chaque lettre donne un nombre.</p>
+
+          <p>
+            Utilisez la clé publique (n, e).
+            Pour un mot, A vaut 0, Z vaut 25
+            et chaque lettre donne un nombre.
+          </p>
+
           <div class="tp3-champs">
-            <label>Module n<input name="n" type="number" required min="3" value="55"></label>
-            <label>Exposant e<input name="e" type="number" required min="1" value="3"></label>
-            <label>Format<select name="format"><option value="mot">Mot</option><option value="nombre">Nombre</option></select></label>
+
+            <label>
+              Module n
+              <input name="n" type="number"
+                     required min="3" value="55">
+            </label>
+
+            <label>
+              Exposant e
+              <input name="e" type="number"
+                     required min="1" value="3">
+            </label>
+
+            <label>
+              Format
+
+              <select name="format">
+                <option value="mot">Mot</option>
+                <option value="nombre">Nombre</option>
+              </select>
+
+            </label>
+
           </div>
-          <label><span class="etiquette-message">Mot à chiffrer</span>
-            <textarea name="message" required maxlength="21000" rows="2">BSD</textarea>
+
+          <label>
+
+            <span class="etiquette-message">
+              Mot à chiffrer
+            </span>
+
+            <textarea name="message"
+                      required
+                      maxlength="21000"
+                      rows="2">BSD</textarea>
+
           </label>
-          <button type="submit" class="primary">Chiffrer</button>
+
+          <button type="submit" class="primary">
+            Chiffrer
+          </button>
+
           <output aria-live="polite"></output>
+
         </form>
+
 
         <form class="panel" id="dechiffrer" hidden>
+
           <h2>Déchiffrer</h2>
-          <p>Utilisez la clé privée (n, d). Pour un mot, séparez les nombres chiffrés par des espaces.</p>
+
+          <p>
+            Utilisez la clé privée (n, d).
+            Pour un mot, séparez les nombres
+            chiffrés par des espaces.
+          </p>
+
           <div class="tp3-champs">
-            <label>Module n<input name="n" type="number" required min="3" value="55"></label>
-            <label>Exposant d<input name="d" type="number" required min="1" value="27"></label>
-            <label>Format<select name="format"><option value="mot">Mot</option><option value="nombre">Nombre</option></select></label>
+
+            <label>
+              Module n
+              <input name="n" type="number"
+                     required min="3" value="55">
+            </label>
+
+            <label>
+              Exposant d
+              <input name="d" type="number"
+                     required min="1" value="27">
+            </label>
+
+            <label>
+              Format
+
+              <select name="format">
+                <option value="mot">Mot</option>
+                <option value="nombre">Nombre</option>
+              </select>
+
+            </label>
+
           </div>
-          <label><span class="etiquette-message">Blocs chiffrés du mot</span>
-            <textarea name="message" required maxlength="21000" rows="2">1 2 27</textarea>
+
+          <label>
+
+            <span class="etiquette-message">
+              Blocs chiffrés du mot
+            </span>
+
+            <textarea name="message"
+                      required
+                      maxlength="21000"
+                      rows="2">1 2 27</textarea>
+
           </label>
+
           <div class="tp3-actions">
-            <button type="submit" class="primary">Déchiffrer</button>
-            <button type="button" class="light-btn" data-exemple="prive">Exemple</button>
+
+            <button type="submit" class="primary">
+              Déchiffrer
+            </button>
+
+            <button type="button"
+                    class="light-btn"
+                    data-exemple="prive">
+              Charger le sujet du groupe 22
+            </button>
+
           </div>
+
           <output aria-live="polite"></output>
+
         </form>
+
 
         <form class="panel" id="texte" hidden>
+
           <h2>Empreinte d’un texte</h2>
-          <p>Chaque espace et chaque retour à la ligne compte. Vous pouvez aussi hacher le texte vide.</p>
-          <label>Texte en UTF-8<textarea name="original" maxlength="10000" rows="2">abc</textarea></label>
-          <button type="submit" value="hacher" class="primary">Calculer l’empreinte</button>
+
+          <p>
+            Chaque espace et chaque retour à la ligne compte.
+            Vous pouvez aussi hacher le texte vide.
+          </p>
+
+          <label>
+            Texte en UTF-8
+            <textarea name="original"
+                      maxlength="10000"
+                      rows="2">abc</textarea>
+          </label>
+
+          <button type="submit"
+                  value="hacher"
+                  class="primary">
+            Calculer l’empreinte
+          </button>
+
           <details>
-            <summary>Comparer avec un deuxième texte</summary>
-            <label>Deuxième texte<textarea name="recu" maxlength="10000" rows="2">abc</textarea></label>
-            <button type="submit" value="comparer" class="light-btn">Comparer les textes</button>
+
+            <summary>
+              Comparer avec un deuxième texte
+            </summary>
+
+            <label>
+              Deuxième texte
+              <textarea name="recu"
+                        maxlength="10000"
+                        rows="2">abc</textarea>
+            </label>
+
+            <button type="submit"
+                    value="comparer"
+                    class="light-btn">
+              Comparer les textes
+            </button>
+
           </details>
+
           <output aria-live="polite"></output>
+
         </form>
+
 
         <form class="panel" id="fichiers" hidden>
+
           <h2>Empreintes de fichiers</h2>
-          <p>Choisissez un fichier pour hacher ses octets, ou deux fichiers pour comparer leur contenu.</p>
-          <label>Premier fichier<input type="file" name="premier" required></label>
-          <label>Deuxième fichier (pour la comparaison)<input type="file" name="second"></label>
+
+          <p>
+            Choisissez un fichier pour hacher ses octets,
+            ou deux fichiers pour comparer leur contenu.
+          </p>
+
+          <label>
+            Premier fichier
+            <input type="file" name="premier" required>
+          </label>
+
+          <label>
+            Deuxième fichier (pour la comparaison)
+            <input type="file" name="second">
+          </label>
+
           <div class="tp3-actions">
-            <button type="submit" value="hacher" class="primary">Hacher le premier fichier</button>
-            <button type="submit" value="comparer" class="light-btn">Comparer les deux fichiers</button>
+
+            <button type="submit"
+                    value="hacher"
+                    class="primary">
+              Hacher le premier fichier
+            </button>
+
+            <button type="submit"
+                    value="comparer"
+                    class="light-btn">
+              Comparer les deux fichiers
+            </button>
+
           </div>
+
           <output aria-live="polite"></output>
+
         </form>
 
+
         <form class="panel" id="bonus" hidden>
+
           <h2>Bonus · Quatre lettres</h2>
-          <p>Le programme teste les mots de AAAA à ZZZZ et compare leur SHA-256 à l’empreinte du sujet.</p>
-          <label>Empreinte du groupe 22<input name="cible" readonly></label>
-          <button type="submit" value="chercher" class="primary">Rechercher le mot du groupe 22</button>
+
+          <p>
+            Le programme teste les mots de AAAA à ZZZZ
+            et compare leur SHA-256 à l’empreinte du sujet.
+          </p>
+
+          <label>
+            Empreinte du groupe 22
+            <input name="cible" readonly>
+          </label>
+
+          <button type="submit"
+                  value="chercher"
+                  class="primary">
+            Rechercher le mot du groupe 22
+          </button>
+
           <details>
+
             <summary>Vérifier un mot proposé</summary>
-            <label>Mot de quatre lettres majuscules<input name="candidat" maxlength="4" autocomplete="off"></label>
-            <button type="submit" value="verifier" class="light-btn">Vérifier le mot</button>
+
+            <label>
+              Mot de quatre lettres majuscules
+
+              <input name="candidat"
+                     maxlength="4"
+                     autocomplete="off">
+
+            </label>
+
+            <button type="submit"
+                    value="verifier"
+                    class="light-btn">
+              Vérifier le mot
+            </button>
+
           </details>
+
           <output aria-live="polite"></output>
+
         </form>
+
       </div>
+
     </div>
+
   </main>
+
 </body>
 </html>

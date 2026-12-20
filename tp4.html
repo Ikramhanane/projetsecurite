@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>L'interro a fuité · CryptoBox</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/tp4.js"></script>
+</head>
+
+<body class="tp3">
+
+    <header class="tp3-bar">
+
+        <a class="tp3-brand" href="/tp1">
+            CryptoBox<span>.</span>
+        </a>
+
+        <div class="tp-links">
+            <a href="/tp1">TP1 · Classiques</a>
+            <a href="/tp2">TP2 · Vigenère</a>
+            <a href="/tp3">TP3 · RSA et SHA-256</a>
+            <a href="/tp4" aria-current="page">
+                TP4 · Enquête
+            </a>
+        </div>
+
+    </header>
+
+    <main class="tp3-main">
+
+        <h1>L'interro a fuité</h1>
+
+        <p class="tp3-intro">
+            Enquête, comparaison des scores et
+            déchiffrement de Vigenère.
+        </p>
+
+        <div class="tp3-layout">
+
+            <nav class="tp3-menu">
+
+                <h2>Enquête</h2>
+
+                <a href="#trace">Trace et carnet</a>
+                <a href="#scores">Tableau des scores</a>
+
+                <h2>Cryptographie</h2>
+
+                <a href="#dechiffrer">Déchiffrement</a>
+                <a href="#extraction">Extraction du code</a>
+
+                <h2>Résultats</h2>
+
+                <a href="#rapport">Rapport de l'enquête</a>
+
+            </nav>
+
+            <div id="operation">
+
+                <!-- PARTIE 1 : TRACE ET CARNET -->
+
+                <section class="panel" id="trace">
+
+                    <div class="panel-head">
+
+                        <h2>Trace retrouvée sur la clé USB</h2>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="example-trace">
+                            Exemple
+                        </button>
+
+                    </div>
+
+                    <p>
+                        Sélectionnez l'image de la trace
+                        fournie dans votre énoncé.
+                    </p>
+
+                    <label>
+                        Fichier de la trace (PNG ou JPG)
+
+                        <input type="file"
+                               id="trace-file"
+                               accept="image/*">
+                    </label>
+
+                    <div id="trace-preview"></div>
+
+                    <hr>
+
+                    <div class="panel-head">
+
+                        <h2>Carnet des suspects</h2>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="example-suspects">
+                            Exemple
+                        </button>
+
+                    </div>
+
+                    <p>
+                        Sélectionnez les images individuelles
+                        de votre carnet et celles obtenues
+                        auprès des autres équipes.
+                    </p>
+
+                    <label>
+                        Images du carnet
+
+                        <input type="file"
+                               id="suspects-files"
+                               accept="image/*"
+                               multiple>
+                    </label>
+
+                    <div id="suspects-preview"></div>
+
+                    <div class="tp3-actions">
+
+                        <button type="button"
+                                class="light-btn"
+                                id="clear-images">
+                            Effacer les images
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PARTIE 2 : SCORES -->
+
+                <section class="panel" id="scores" hidden>
+
+                    <div class="panel-head">
+
+                        <h2>Tableau des scores</h2>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="example-scores">
+                            Exemple
+                        </button>
+
+                    </div>
+
+                    <p>
+                        Seuil utilisé : <strong>0,60</strong>
+                    </p>
+
+                    <form id="score-form">
+
+                        <div class="tp3-champs">
+
+                            <label>
+                                Team
+
+                                <input id="team"
+                                       type="text"
+                                       required>
+                            </label>
+
+                            <label>
+                                Clé de Vigenère
+
+                                <input id="key"
+                                       pattern="[A-Za-z]+"
+                                       required>
+                            </label>
+
+                            <label>
+                                Score
+
+                                <input id="score"
+                                       type="number"
+                                       min="-1"
+                                       max="1"
+                                       step="any"
+                                       required>
+                            </label>
+
+                        </div>
+
+                        <button type="submit" class="primary">
+                            Ajouter le score
+                        </button>
+
+                    </form>
+
+                    <p id="score-mode"></p>
+
+                    <div style="overflow-x:auto">
+
+                        <table style="width:100%;border-collapse:collapse">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Team</th>
+                                    <th>Clé</th>
+                                    <th>Score</th>
+                                    <th>Seuil dépassé</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="score-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <br>
+
+                    <h3>Analyse des scores</h3>
+
+                    <output id="score-result"
+                            aria-live="polite"></output>
+
+                    <br>
+
+                    <button type="button"
+                            class="light-btn"
+                            id="clear-scores">
+                        Effacer les scores
+                    </button>
+
+                </section>
+
+
+                <!-- PARTIE 3 : DECHIFFREMENT -->
+
+                <section class="panel" id="dechiffrer" hidden>
+
+                    <div class="panel-head">
+
+                        <h2>Déchiffrement de Vigenère</h2>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="example">
+                            Exemple
+                        </button>
+
+                    </div>
+
+                    <p>
+                        Saisissez votre message chiffré
+                        et la clé obtenue lors de l'enquête.
+                    </p>
+
+                    <form id="decrypt-form">
+
+                        <label>
+                            Message chiffré
+
+                            <textarea id="message"
+                                      rows="6"
+                                      maxlength="21000"
+                                      required></textarea>
+                        </label>
+
+                        <label>
+                            Clé de Vigenère
+
+                            <input id="cle"
+                                   pattern="[A-Za-z]+"
+                                   required>
+                        </label>
+
+                        <div class="tp3-actions">
+
+                            <button type="submit"
+                                    class="primary">
+                                Déchiffrer
+                            </button>
+
+                            <button type="button"
+                                    class="light-btn"
+                                    id="clear-decrypt">
+                                Effacer
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <h3>Message déchiffré</h3>
+
+                    <output id="resultat"
+                            aria-live="polite"
+                            style="white-space:pre-wrap"></output>
+
+                </section>
+
+
+                <!-- PARTIE 4 : EXTRACTION -->
+
+                <section class="panel" id="extraction" hidden>
+
+                    <div class="panel-head">
+
+                        <h2>Extraction du code</h2>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="example-code">
+                            Exemple
+                        </button>
+
+                    </div>
+
+                    <p>
+                        Le programme recherche le code
+                        placé après l'expression LE CODE EST.
+                    </p>
+
+                    <label>
+                        Message clair
+
+                        <textarea id="clair"
+                                  rows="5"></textarea>
+                    </label>
+
+                    <div class="tp3-actions">
+
+                        <button type="button"
+                                class="primary"
+                                id="extract-code">
+                            Extraire le code
+                        </button>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="copy-code">
+                            Copier
+                        </button>
+
+                    </div>
+
+                    <h3>Code retrouvé</h3>
+
+                    <output id="code"
+                            aria-live="polite"></output>
+
+                    <h3>Format du flag</h3>
+
+                    <output id="flag"></output>
+
+                </section>
+
+
+                <!-- PARTIE 5 : RAPPORT -->
+
+                <section class="panel" id="rapport" hidden>
+
+                    <div class="panel-head">
+
+                        <h2>Rapport de l'enquête</h2>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="example-report">
+                            Exemple
+                        </button>
+
+                    </div>
+
+                    <label>
+                        Piège rencontré
+
+                        <select id="piege">
+
+                            <option value="">
+                                Choisir le piège
+                            </option>
+
+                            <option value="Faux jumeau">
+                                Faux jumeau
+                            </option>
+
+                            <option value="Faux doigt">
+                                Faux doigt
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+                        Explication du piège
+
+                        <textarea id="explication"
+                                  rows="5"></textarea>
+                    </label>
+
+                    <label>
+                        Réponse finale
+
+                        <input id="reponse"
+                               placeholder="Code ou INCONNU">
+                    </label>
+
+                    <div class="tp3-actions">
+
+                        <button type="button"
+                                class="primary"
+                                id="generate">
+                            Générer le rapport
+                        </button>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="download">
+                            Télécharger le rapport
+                        </button>
+
+                        <button type="button"
+                                class="light-btn"
+                                id="clear-report">
+                            Effacer
+                        </button>
+
+                    </div>
+
+                    <label>
+                        Contenu du rapport
+
+                        <textarea id="rapport-text"
+                                  rows="18"
+                                  readonly></textarea>
+                    </label>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
